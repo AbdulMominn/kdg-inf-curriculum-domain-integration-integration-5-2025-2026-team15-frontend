@@ -1,0 +1,16 @@
+
+.row1Img {
+    height: 80%;
+    border-radius: 20px;
+
+}
+
+.rowItems {
+    height: 100%;
+    text-align: left;
+}
+
+h2, p {
+    margin-bottom: 0px;
+    margin-top: 0px;
+}
