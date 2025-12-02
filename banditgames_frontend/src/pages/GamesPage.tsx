@@ -1,16 +1,31 @@
 import Navbar from "../components/Navbar.tsx";
 import bg from "../components/backgrounds.module.css"
 import homestyles from "../components/homepagestyle.module.css";
-import chessgamePic from "../assets/chessgameImg.jpg"
-import unogamePic from "../assets/unoimg.jpg"
-import ludoPic from "../assets/ludoImg.jpg"
-import monopolyPic from "../assets/monopolyImg.jpg"
 import gamepagestyles from "../components/gamespagestyle.module.css"
 import cardStyle from "../components/GlassEffect.module.css"
-import {useState} from "react";
+// import gameDetails from "../components/gameDetailStyle.module.css"
+import {useEffect, useState} from "react";
+import {Link} from "react-router-dom";
+import {getAllGames} from "../services/apiBackend.ts";
+
 
 export default function GamesPage() {
-    const [hovered, setHovered] = useState(false);
+    const [games, setGames] = useState<any>([])
+    const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+
+    useEffect(() => {
+        async function fetchGames() {
+            try {
+                const data = await getAllGames();
+                setGames(data);
+            } catch (err) {
+                console.error("Failed to fetch games:", err);
+            }
+        }
+
+        fetchGames();
+    }, []);
+
     return (
         <div className={bg.gamePageBg}>
             <Navbar/>
@@ -30,7 +45,7 @@ export default function GamesPage() {
             </div>
 
             {/*Parent Game DIV (CONTAINER) -> ORANGE*/}
-            <div style={{height: "100vh"}}>
+            <div>
 
                 {/*CHILD GAME ROW -> RED*/}
                 <div style={{
@@ -38,76 +53,40 @@ export default function GamesPage() {
                     display: "flex",
                     justifyContent: "space-around",
                     height: "50%",
-                    paddingLeft: "2rem",
-                    textAlign: "left"
+                    textAlign: "left",
+                    flexWrap: "wrap",
+                    gap: "3rem",
+
 
                 }}>
-                    {/*Row 1*/}
-
-                    {/*Item1*/}
-                    <div className={cardStyle.glassCard} style={{
-                        padding: "1rem",
-                        transform: hovered ? "scale(1.05)" : "scale(1)",
-                        transition: "transform 0.3s ease"
-
-                    }}
-                         onMouseEnter={() => setHovered(true)}
-                         onMouseLeave={() => setHovered(false)}
-                    >
-
-                        <img className={gamepagestyles.row1Img} src={chessgamePic} alt="Chess picture"/>
-                        <h2>Chess</h2>
-                        <p>By Edward Norton</p>
-
-                    </div>
-
-                    {/*Item2*/}
-                    <div className={cardStyle.glassCard} style={{
-                        padding: "1rem",
-                        transform: hovered ? "scale(1.05)" : "scale(1)",
-                        transition: "transform 0.3s ease"
-
-                    }}
-                         onMouseEnter={() => setHovered(true)}
-                         onMouseLeave={() => setHovered(false)}>
-
-                        <img className={gamepagestyles.row1Img} src={unogamePic} alt="uno picture"/>
-                        <h2>Uno Cards</h2>
-                        <p>By Pikey Blinder</p>
-
-                    </div>
-
-                    {/*Item3*/}
-                    <div className={cardStyle.glassCard} style={{
-                        padding: "1rem",
-                        transform: hovered ? "scale(1.05)" : "scale(1)",
-                        transition: "transform 0.3s ease"
-
-                    }}
-                         onMouseEnter={() => setHovered(true)}
-                         onMouseLeave={() => setHovered(false)}>
-
-                        <img className={gamepagestyles.row1Img} src={ludoPic} alt="ludo picture"/>
-                        <h2>Ludo</h2>
-                        <p>By Ahmed Ghazi</p>
-
-                    </div>
-
-                    {/*Item4*/}
-                    <div className={cardStyle.glassCard} style={{
-                        padding: "1rem",
-                        transform: hovered ? "scale(1.05)" : "scale(1)",
-                        transition: "transform 0.3s ease"
-
-                    }}
-                         onMouseEnter={() => setHovered(true)}
-                         onMouseLeave={() => setHovered(false)}>
-
-                        <img className={gamepagestyles.row1Img} src={monopolyPic} alt="Monopoly picture"/>
-                        <h2>Monopoly</h2>
-                        <p>By James Glue</p>
-
-                    </div>
+                    {games.map((game, index) => (
+                        <div
+                            key={game.id}
+                            className={cardStyle.glassCard}
+                            style={{
+                                padding: "1rem",
+                                transform:
+                                    hoveredIndex === index ? "scale(1.05)" : "scale(1)",
+                                transition: "transform 0.3s ease",
+                                width: "250px",
+                            }}
+                            onMouseEnter={() => setHoveredIndex(index)}
+                            onMouseLeave={() => setHoveredIndex(null)}
+                        >
+                            <Link
+                                to={`/user/game/${game.id}`}
+                                style={{textDecoration: "none", color: "inherit"}}
+                            >
+                                <img
+                                    className={gamepagestyles.row1Img}
+                                    src={game.thumbnailUrl}
+                                    alt={`${game.name} picture`}
+                                />
+                                <h2>{game.name}</h2>
+                                <p> By {game.creator || "Unknown Creator"}</p>
+                            </Link>
+                        </div>
+                    ))}
 
                 </div>
 

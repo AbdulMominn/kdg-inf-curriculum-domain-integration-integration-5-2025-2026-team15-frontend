@@ -4,14 +4,25 @@
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(50, 50, 50, 0.3);
     box-shadow: 0 8px 32px rgba(188, 26, 26, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.5),
     inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 0 20px 10px rgba(253, 253, 253, 0.2);
+    inset 0 0 20px 10px rgba(110, 109, 109, 0.2);
     position: relative;
     overflow: hidden;
 }
+
+.simpleBlurCard {
+    background: rgba(89, 89, 89, 0.31);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(81, 77, 77, 0.12);
+    transition: 0.5s ease;
+    border-radius: 20px;
+
+}
+
 
 .glassCard::before {
     content: '';

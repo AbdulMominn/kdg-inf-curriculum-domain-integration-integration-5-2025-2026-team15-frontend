@@ -50,6 +50,7 @@
     cursor: pointer;
     height: 32px;
     transition: 0.2s;
+    padding-top: 8px;
 }
 
 .bell:hover {
@@ -64,17 +65,14 @@
 
 .bellBadge {
     position: absolute;
-    top: -2px;
+    top: 6px;
     right: 4px;
     background: red;
-    color: white;
-    font-size: 0.5rem;
     height: 7px;
     width: 2px;
-    /*font-weight: bold;*/
     padding: 2px 5px;
     border-radius: 50%;
-    border: 1px solid white; /* optional white border for better visibility */
+    border: 1px solid white;
 }
 
 /* Profile picture */
@@ -97,6 +95,10 @@
     align-items: center;
     gap: 2rem;
     flex-shrink: 1;
+}
+
+input::placeholder {
+    color: rgba(213, 213, 213, 0.79);
 }
 
 /* Search Input */

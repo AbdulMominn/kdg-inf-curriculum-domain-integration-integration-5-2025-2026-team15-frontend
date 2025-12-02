@@ -2,9 +2,12 @@ import styles from "./Navbar.module.css";
 import pfp from "../assets/profile picture default.png"
 import Nicon from "../assets/notificationIcon.png"
 import {useEffect, useState} from "react";
+import {Link} from "react-router-dom";
+import {keycloak} from "../context/SecurityContextProvider.tsx";
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
+
 
     useEffect(() => {
         const handleScroll = () => {
@@ -14,6 +17,14 @@ export default function Navbar() {
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
+
+    const handleLogout = () => {
+        if (keycloak) {
+            keycloak.logout({
+                redirectUri: window.location.origin
+            });
+        }
+    };
 
     return (
         <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}>
@@ -43,11 +54,28 @@ export default function Navbar() {
                     <img src={Nicon} alt="Notification Icon" className={styles.bell}/>
                     <span className={styles.bellBadge}></span>
                 </div>
-                <img
-                    src={pfp}
-                    alt="profile photo"
-                    className={styles.profile}
-                />
+
+                {/* Logout Button */}
+                <button
+                    onClick={handleLogout}
+                    className={styles.logoutButton}
+                    style={{
+                        marginLeft: "15px",
+                        cursor: "pointer",
+                        backgroundColor: "#7c110a",
+                        fontWeight: 900,
+                        borderRadius: "20px"
+                    }}
+                >
+                    Logout
+                </button>
+                <Link to="/user/profile/1">
+                    <img
+                        src={pfp}
+                        alt="profile photo"
+                        className={styles.profile}
+                    />
+                </Link>
             </div>
         </nav>
     );

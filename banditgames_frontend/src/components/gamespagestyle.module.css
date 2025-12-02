@@ -1,14 +1,12 @@
 
 .row1Img {
-    height: 80%;
     border-radius: 20px;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
 
 }
 
-.rowItems {
-    height: 100%;
-    text-align: left;
-}
 
 h2, p {
     margin-bottom: 0px;

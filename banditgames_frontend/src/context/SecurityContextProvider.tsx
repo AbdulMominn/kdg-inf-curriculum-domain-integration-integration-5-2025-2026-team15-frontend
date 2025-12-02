@@ -4,6 +4,8 @@ import {addAccessTokenToAuthHeader, removeAccessTokenFromAuthHeader} from '../se
 import {isExpired} from 'react-jwt'
 import Keycloak from 'keycloak-js'
 import type {User} from "../model/user.ts"
+import type {Player} from "../model/Player.ts";
+import {createPlayerApi, getPlayerMe} from "../services/apiBackend.ts";
 
 
 const keycloakConfig = {
@@ -12,11 +14,13 @@ const keycloakConfig = {
     clientId: import.meta.env.VITE_KC_CLIENT_ID,
 }
 
-const keycloak: Keycloak = new Keycloak(keycloakConfig)
+export const keycloak: Keycloak = new Keycloak(keycloakConfig)
 
 export default function SecurityContextProvider({children}: PropsWithChildren) {
     const [loggedInUser, setLoggedInUser] = useState<User | undefined>(undefined)
+    const [player, setPlayer] = useState<Player | undefined>(undefined);
     const [isInitialised, setIsInitialised] = useState(false)
+
 
     useEffect(() => {
         keycloak.init({onLoad: 'check-sso'})
@@ -29,6 +33,7 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
     keycloak.onAuthSuccess = () => {
         addAccessTokenToAuthHeader(keycloak.token)
         updateUserFromToken()
+        fetchPlayer()
     }
 
     keycloak.onAuthLogout = () => {
@@ -43,6 +48,7 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
         keycloak.updateToken(-1).then(function () {
             addAccessTokenToAuthHeader(keycloak.token)
             updateUserFromToken()
+            fetchPlayer()
         })
     }
 
@@ -58,14 +64,47 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
     function updateUserFromToken() {
         if (!keycloak.idTokenParsed || !keycloak.tokenParsed) return
 
-        const name = keycloak.idTokenParsed.given_name
-        const realmRoles =
-            keycloak.tokenParsed.realm_access?.roles ?? []
 
         setLoggedInUser({
-            name,
-            roles: realmRoles,
+            id: keycloak.subject || '',
+            name: keycloak.idTokenParsed.given_name || '',
+            email: keycloak.idTokenParsed.email || '',
+            roles: keycloak.realmAccess?.roles || [],
         })
+    }
+
+    const [isFirstLogin, setIsFirstLogin] = useState(false);
+
+    async function fetchPlayer() {
+        if (!keycloak.token) return;
+
+        try {
+            const data = await getPlayerMe(keycloak.token);
+
+            setPlayer(data);
+            setIsFirstLogin(data.displayName == null);
+            console.log("PLAYER LOADED:", data);
+
+        } catch (err: any) {
+            if (err.response?.status === 404) {
+                console.log("NO PLAYER — FIRST LOGIN");
+                setPlayer(undefined);
+                setIsFirstLogin(true);
+                return;
+            }
+            console.error("Failed to load player", err);
+        }
+    }
+
+    async function createPlayer(payload) {
+        if (!keycloak.token) return;
+
+        try {
+            await createPlayerApi(keycloak.token, payload);
+            await fetchPlayer(); // reload new player
+        } catch (err) {
+            console.error("Failed to create player", err);
+        }
     }
 
 
@@ -75,7 +114,11 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
                 isInitialised,
                 isAuthenticated,
                 loggedInUser,
+                player,
+                isFirstLogin,
                 login,
+                createPlayer
+
             }}
         >
             {children}

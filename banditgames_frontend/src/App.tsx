@@ -7,6 +7,8 @@ import GamesPage from "./pages/GamesPage.tsx";
 import SecurityContextProvider from "./context/SecurityContextProvider.tsx";
 import {RouteGuard} from "./components/RouteGuard.tsx";
 import HomePage from "./pages/HomePage.tsx";
+import GameDetailsPage from "./pages/GamePageDetails.tsx";
+import PlayerPage from "./pages/PlayerPage.tsx";
 
 const queryClient = new QueryClient()
 
@@ -17,10 +19,13 @@ function App() {
             <SecurityContextProvider>
                 <BrowserRouter>
                     <Routes>
+
                         <Route path="/publicpage" element={<LoginPage/>}/>
+                        <Route path="/user/game/:gameId" element={<GameDetailsPage/>}/>
                         <Route path="/user/games" element={<GamesPage/>}/>
                         <Route path="/user/home" element={<RouteGuard><HomePage/> </RouteGuard>}/>
                         <Route path="/" element={<Navigate to="/publicpage"/>}/>
+                        <Route path="/user/profile/:id" element={<PlayerPage/>}/>
 
                     </Routes>
                 </BrowserRouter>

@@ -1,0 +1,151 @@
+/* Overlay */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(34, 32, 32, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(5px);
+}
+
+/* Modal container */
+.modal {
+    background: rgba(0, 0, 0, 0.93); /* semi-transparent glass effect */
+    padding: 2.5rem;
+    border-radius: 20px;
+    width: 400px;
+    max-width: 90%;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    font-family: 'Doto', sans-serif;
+    z-index: 10000;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Modal header */
+.modal h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+}
+
+/* Input fields */
+.modal input[type="text"] {
+
+    padding: 0.75rem 1rem;
+    border-radius: 50px; /* pill-shaped */
+    border: 1px solid #ccc;
+    outline: none;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+}
+
+.modal input[type="text"]:focus {
+    border-color: #79337a;
+    box-shadow: 0 0 0 2px rgb(121, 51, 122);
+}
+
+/* Labels */
+.modal label {
+    font-size: 0.95rem;
+    color: #ffffff;
+    margin-bottom: 0.25rem;
+    display: block;
+    font-weight: 500;
+}
+
+/* Container for label + slider */
+.toggleContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    color: #ffffff;
+}
+
+/* Keep existing toggle + slider CSS */
+.toggle {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    background-color: #ccc;
+    border-radius: 34px;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transition: 0.3s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.toggle input:checked + .slider {
+    background-color: #79337a;
+}
+
+.toggle input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+
+/* Button */
+.modal button {
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 50px;
+    background-color: #79337a;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modal button:hover {
+    background-color: #79337a;
+    transform: translateY(-2px);
+}

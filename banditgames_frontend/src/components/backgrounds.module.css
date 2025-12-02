@@ -38,6 +38,36 @@
 }
 
 
+.gameDetailPage {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.46), rgb(0, 0, 0)),
+    url("../assets/galaxybg.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    font-family: "Doto", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings: "ROND" 0;
+    animation: fadeIn 2s ease forwards;
+}
+
+
+.PlayerPageBg {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.46), rgb(0, 0, 0)),
+    url("../assets/bgprofile.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    font-family: "Doto", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings: "ROND" 0;
+
+}
+
+
 @keyframes slideIn {
     from {
         opacity: 0;

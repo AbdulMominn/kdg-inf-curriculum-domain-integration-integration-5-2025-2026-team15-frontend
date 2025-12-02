@@ -4,17 +4,27 @@ import cardStyle from "../components/GlassEffect.module.css"
 import homestyles from "../components/homepagestyle.module.css"
 import chessgamePic from "../assets/chessgameImg.jpg"
 import unogamePic from "../assets/unoimg.jpg"
+import SecurityContext from "../context/SecurityContext.ts";
+import {useContext} from "react";
+import FirstLoginModal from "../components/FirstLoginModal.tsx";
 
 
 export default function HomePage() {
+    const {isFirstLogin, loggedInUser} = useContext(SecurityContext);
+
     return (
 
         <div className={styles.homeBg}>
             <Navbar/>
 
+            {isFirstLogin && (
+                <FirstLoginModal/>
+            )}
+
+
             <div className={homestyles.introHeader}>
 
-                <h1 style={{marginBottom: "0px"}}>Welcome Abdul Momin!</h1>
+                <h1 style={{marginBottom: "0px"}}>Welcome {loggedInUser?.name}!</h1>
                 <p>Here you can find all the games you've played <br/> and the information about other games</p>
 
             </div>
