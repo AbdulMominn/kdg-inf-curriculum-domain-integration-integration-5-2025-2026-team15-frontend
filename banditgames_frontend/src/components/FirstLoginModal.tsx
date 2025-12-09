@@ -1,6 +1,6 @@
 import {useContext, useState} from "react";
 import SecurityContext from "../context/SecurityContext";
-import style from "../components/FirstLoginModalstyle.module.css"
+import style from "../styles/first-login-modal-style.module.css"
 
 
 export default function FirstLoginModal() {

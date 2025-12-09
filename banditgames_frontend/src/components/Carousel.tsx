@@ -1,20 +1,15 @@
-import React, {useState} from "react";
-import styles from "./Carousel.module.css";
+import {useState} from "react";
+import styles from "../styles/carousel.module.css";
 
 interface CarouselProps {
     images: string[];
 }
 
-const Carousel: React.FC<CarouselProps> = ({images}) => {
+export function Carousel({images}: CarouselProps) {
     const [index, setIndex] = useState(0);
 
-    const goNext = () => {
-        setIndex((prev) => (prev + 1) % images.length);
-    };
-
-    const goPrev = () => {
-        setIndex((prev) => (prev - 1 + images.length) % images.length);
-    };
+    const goNext = () => setIndex((prev) => (prev + 1) % images.length);
+    const goPrev = () => setIndex((prev) => (prev - 1 + images.length) % images.length);
 
     return (
         <div className={styles.carousel}>
@@ -27,6 +22,4 @@ const Carousel: React.FC<CarouselProps> = ({images}) => {
             <button className={styles.arrow} onClick={goNext}>❯</button>
         </div>
     );
-};
-
-export default Carousel;
+}

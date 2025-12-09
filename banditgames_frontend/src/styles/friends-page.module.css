@@ -1,0 +1,188 @@
+.FriendIntroHeader {
+    text-align: left;
+    padding: 100px 50px 50px 50px;
+    color: white;
+}
+
+.heading {
+    text-align: left;
+    padding-left: 50px;
+}
+
+.parentDiv {
+    height: 100%;
+}
+
+.childDiv {
+    display: flex;
+    justify-content: space-between;
+    height: 100%;
+    padding: 1rem;
+}
+
+.childDivLeft {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    width: 80%;
+    height: 100%;
+    gap: 1rem;
+
+}
+
+.childDivLeft > div {
+    height: 130px;
+    border-radius: 20px;
+    padding: 1rem;
+}
+
+.childDivLeftChildImg > button:hover {
+
+    border-color: #680909;
+    color: white;
+    background-color: #680909;
+
+}
+
+.childDivLeftChildImg > button {
+    height: 50px;
+    width: auto;
+}
+
+.childDivLeftChildImg {
+    display: flex;
+    gap: 2rem;
+}
+
+.childDivRight {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    /*background-color: #535bf2;*/
+}
+
+.childDivRightFirstContainer {
+    display: flex;
+    justify-content: space-evenly;
+    flex-direction: column;
+    align-items: center;
+    background-color: #000000;
+    height: 400px;
+    border-radius: 40px;
+}
+
+.childDivRightSecondContainer {
+
+    display: flex;
+    flex-direction: column;
+    background-color: #000000;
+    border-radius: 40px;
+    padding: 1rem;
+
+
+}
+
+.childDivRight > h1 {
+    margin-bottom: 0px;
+}
+
+
+/*MODAL SEARCH BAR STYLES*/
+
+/* Modal Overlay */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Modal Content */
+.modalContent {
+    background: #1a1a1a;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.modalContent h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* Input */
+.searchInput {
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+
+/* Close button */
+.closeModalBtn {
+    margin-top: 1rem;
+    border: none;
+    background: #335e0a;
+    color: white;
+
+}
+
+/* Each result item as flex container */
+.searchResultItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    background: #2a2a2a;
+    border-radius: 20px;
+    gap: 1rem;
+}
+
+/* Avatar image */
+.resultAvatar {
+    width: 40px;
+    height: 40px;
+}
+
+/* Name */
+.resultName {
+    flex: 1;
+    margin-left: 0.5rem;
+    font-weight: 500;
+    color: white;
+    text-align: left;
+}
+
+
+.sendRequestBtn {
+    height: 40px;
+    width: auto;
+}
+
+.sendRequestBtn:hover {
+    background-color: #335e0a;
+    border-color: transparent;
+    color: white;
+}
+
+
+.searchResults {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}

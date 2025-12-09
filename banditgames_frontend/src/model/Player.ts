@@ -12,15 +12,18 @@ export type Player = {
 
 export interface PlayerStats {
     gamesPlayed: number;
-    gamesWon: number;
-    gamesLost: number;
+    wins: number;
+    losses: number;
+    draws: number;
 }
 
 export interface PlayerSettings {
     preferredDifficultyLevel: DifficultyLevel;
+    preferredSkillLevel: SkillLevel
     notificationsEnabled: boolean;
     friendRequestsEnabled: boolean;
     favoriteGames: string[];
 }
 
 export type DifficultyLevel = "Easy" | "Medium" | "Hard";
+export type SkillLevel = "BEGINNER" | "INTERMEDIATE" | "ADVANCED" | "EXPERT";

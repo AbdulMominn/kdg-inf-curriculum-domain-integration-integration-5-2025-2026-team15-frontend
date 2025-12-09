@@ -1,18 +1,19 @@
-import {createContext} from 'react'
-import type {User} from "../model/user.ts"
-import type {Player} from "../model/Player.ts";
+import {createContext} from "react";
+import type {User} from "../model/user";
+import type {Player} from "../model/Player";
 
-export type SecurityContext = {
+export type SecurityContextType = {
     isInitialised: boolean;
     isAuthenticated: () => boolean;
     loggedInUser: User | undefined;
     player: Player | undefined;
     isFirstLogin: boolean;
     login: () => void;
+    logout: () => void;
     createPlayer: (payload: any) => Promise<void>;
-}
+};
 
-export default createContext<SecurityContext>({
+export default createContext<SecurityContextType>({
     isInitialised: false,
     isAuthenticated: () => false,
     loggedInUser: undefined,
@@ -20,10 +21,11 @@ export default createContext<SecurityContext>({
     isFirstLogin: false,
     login: () => {
     },
+    logout: () => {
+    },
     createPlayer: async () => {
     },
+});
 
-
-})
 
 

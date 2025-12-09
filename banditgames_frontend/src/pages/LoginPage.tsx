@@ -1,5 +1,5 @@
-import styles from "../components/GlassEffect.module.css"
-import setup from "../components/backgrounds.module.css"
+import styles from "../styles/glass-effect.module.css"
+import setup from "../styles/backgrounds.module.css"
 import {useNavigate} from "react-router";
 
 export default function LoginPage() {

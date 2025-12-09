@@ -1,6 +1,5 @@
 import './App.css'
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query"
-// import SecurityContextProvider from "./context/SecurityContextProvider.tsx"
 import {BrowserRouter, Navigate, Route, Routes} from "react-router"
 import LoginPage from "./pages/LoginPage.tsx";
 import GamesPage from "./pages/GamesPage.tsx";
@@ -9,6 +8,8 @@ import {RouteGuard} from "./components/RouteGuard.tsx";
 import HomePage from "./pages/HomePage.tsx";
 import GameDetailsPage from "./pages/GamePageDetails.tsx";
 import PlayerPage from "./pages/PlayerPage.tsx";
+import FriendPage from "./pages/FriendPage.tsx";
+
 
 const queryClient = new QueryClient()
 
@@ -25,7 +26,8 @@ function App() {
                         <Route path="/user/games" element={<GamesPage/>}/>
                         <Route path="/user/home" element={<RouteGuard><HomePage/> </RouteGuard>}/>
                         <Route path="/" element={<Navigate to="/publicpage"/>}/>
-                        <Route path="/user/profile/:id" element={<PlayerPage/>}/>
+                        <Route path="/user/profile" element={<PlayerPage/>}/>
+                        <Route path="/user/friends" element={<FriendPage/>}/>
 
                     </Routes>
                 </BrowserRouter>

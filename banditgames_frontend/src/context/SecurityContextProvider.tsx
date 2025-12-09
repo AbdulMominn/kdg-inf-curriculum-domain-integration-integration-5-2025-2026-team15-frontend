@@ -1,6 +1,5 @@
 import {type PropsWithChildren, useEffect, useState} from 'react'
 import SecurityContext from './SecurityContext'
-import {addAccessTokenToAuthHeader, removeAccessTokenFromAuthHeader} from '../services/auth'
 import {isExpired} from 'react-jwt'
 import Keycloak from 'keycloak-js'
 import type {User} from "../model/user.ts"
@@ -27,26 +26,22 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
     }, [])
 
     keycloak.onReady = () => {
-        setIsInitialised(true)
+        setIsInitialised(true);
+
     }
 
     keycloak.onAuthSuccess = () => {
-        addAccessTokenToAuthHeader(keycloak.token)
         updateUserFromToken()
-        fetchPlayer()
+        fetchPlayer();
+
     }
 
     keycloak.onAuthLogout = () => {
-        removeAccessTokenFromAuthHeader()
-    }
-
-    keycloak.onAuthError = () => {
-        removeAccessTokenFromAuthHeader()
+        clearUserState();
     }
 
     keycloak.onTokenExpired = () => {
         keycloak.updateToken(-1).then(function () {
-            addAccessTokenToAuthHeader(keycloak.token)
             updateUserFromToken()
             fetchPlayer()
         })
@@ -54,6 +49,17 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
 
     function login() {
         keycloak.login()
+    }
+
+    function logout() {
+        keycloak.logout();
+        clearUserState();
+    }
+
+    function clearUserState() {
+        setLoggedInUser(undefined);
+        setPlayer(undefined);
+        setIsFirstLogin(false);
     }
 
     function isAuthenticated() {
@@ -76,18 +82,14 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
     const [isFirstLogin, setIsFirstLogin] = useState(false);
 
     async function fetchPlayer() {
-        if (!keycloak.token) return;
-
         try {
-            const data = await getPlayerMe(keycloak.token);
-
+            const data = await getPlayerMe();
             setPlayer(data);
             setIsFirstLogin(data.displayName == null);
             console.log("PLAYER LOADED:", data);
-
         } catch (err: any) {
             if (err.response?.status === 404) {
-                console.log("NO PLAYER — FIRST LOGIN");
+                console.log("FIRST LOGIN");
                 setPlayer(undefined);
                 setIsFirstLogin(true);
                 return;
@@ -96,12 +98,11 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
         }
     }
 
-    async function createPlayer(payload) {
-        if (!keycloak.token) return;
 
+    async function createPlayer(payload) {
         try {
-            await createPlayerApi(keycloak.token, payload);
-            await fetchPlayer(); // reload new player
+            await createPlayerApi(payload);
+            await fetchPlayer();
         } catch (err) {
             console.error("Failed to create player", err);
         }
@@ -117,6 +118,7 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
                 player,
                 isFirstLogin,
                 login,
+                logout,
                 createPlayer
 
             }}

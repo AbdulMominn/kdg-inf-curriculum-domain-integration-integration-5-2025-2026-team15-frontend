@@ -1,90 +1,47 @@
-import axios from 'axios'
-
-
-const BACKEND_URL: string = import.meta.env.VITE_BACKEND_URL
-
+import axiosClient from "./axiosClient";
 
 export async function getAllGames() {
-    const res = await axios.get(`${BACKEND_URL}/api/games`);
-    return res.data;
+    const {data} = await axiosClient.get("/api/games");
+    return data;
 }
 
 export async function getGameById(gameId: string) {
-    try {
-        const res = await axios.get(`${BACKEND_URL}/api/games/${gameId}`);
-        console.log("Game data fetched:", res.data);
-        return res.data;
-    } catch (err) {
-        console.error("Error fetching game:", err);
-        throw err; // important so your component catches it
-    }
+    const {data} = await axiosClient.get(`/api/games/${gameId}`);
+    return data;
 }
 
-export async function getPlayerMe(token: string) {
-    const res = await axios.get(`${BACKEND_URL}/api/players/me`, {
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
-    });
-    return res.data;
+export async function getPlayerMe() {
+    const {data} = await axiosClient.get("/api/players/me");
+    return data;
 }
 
-export async function createPlayerApi(token: string, payload: any) {
-    const res = await axios.post(`${BACKEND_URL}/api/players`, payload, {
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-        },
-    });
-    return res.data;
+export async function createPlayerApi(payload: any) {
+    const {data} = await axiosClient.post("/api/players", payload);
+    return data;
 }
 
-export async function createRestaurant(data: any) {
-    const res = await axios.post(`${BACKEND_URL}/owner/restaurant/create-restaurant`, data);
-    return res.data;
+export async function getAllPlayers() {
+    const {data} = await axiosClient.get("/api/players");
+    return data;
 }
 
-export async function getRestaurantDishes(restaurantId: string) {
-    const res = await axios.get(`${BACKEND_URL}/owner/restaurant/${restaurantId}/dishes`);
-    return res.data;
+
+export async function getPlayerByUsername(username: string) {
+    const {data} = await axiosClient.get(`/api/players/username/${username}`);
+    return data;
 }
 
-export async function addDish(restaurantId: string, dish: any) {
-    const res = await axios.post(`${BACKEND_URL}/owner/restaurant/${restaurantId}/dishes/create`, dish);
-    return res.data;
+export async function getPlayerFriends(playerId: string) {
+    const {data} = await axiosClient.get(`/api/players/${playerId}/friends`);
+    return data;
 }
 
-export async function publishDish(restaurantId: string, dishId: string) {
-    await axios.put(`${BACKEND_URL}/owner/restaurant/${restaurantId}/dishes/${dishId}/publish`);
-}
 
-export async function unpublishDish(restaurantId: string, dishId: string) {
-    await axios.put(`${BACKEND_URL}/owner/restaurant/${restaurantId}/dishes/${dishId}/unpublish`);
-}
-
-export async function markDishOutOfStock(restaurantId: string, dishId: string) {
-    await axios.put(`${BACKEND_URL}/owner/restaurant/${restaurantId}/dishes/${dishId}/out-of-stock`);
-}
-
-export async function markDishBackInStock(restaurantId: string, dishId: string) {
-    await axios.put(`${BACKEND_URL}/owner/restaurant/${restaurantId}/dishes/${dishId}/back-in-stock`);
-}
-
-export async function manuallyOpenRestaurant(restaurantId: string) {
-    await axios.put(`${BACKEND_URL}/owner/restaurant/${restaurantId}/manual-open`);
-}
-
-export async function manuallyCloseRestaurant(restaurantId: string) {
-    await axios.put(`${BACKEND_URL}/owner/restaurant/${restaurantId}/manual-close`);
-}
-
-export async function checkRestaurantOpen(restaurantId: string): Promise<boolean> {
-    const res = await axios.put<boolean>(`${BACKEND_URL}/owner/restaurant/${restaurantId}/check-open`);
-    return res.data;
-}
-
-export async function editDish(restaurantId: string, dishId: string, updatedDish: any) {
-    const res = await axios.put(`${BACKEND_URL}/owner/restaurant/${restaurantId}/dishes/${dishId}/edit`, updatedDish);
-    return res.data;
+export async function sendFriendRequest(payload: { recipientId: string }) {
+    const {data} = await axiosClient.post(
+        "/api/players/friends/request",
+        payload
+    );
+    return data;
 }
 

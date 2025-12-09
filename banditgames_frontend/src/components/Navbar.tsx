@@ -1,4 +1,4 @@
-import styles from "./Navbar.module.css";
+import styles from "../styles/navbar.module.css";
 import pfp from "../assets/profile picture default.png"
 import Nicon from "../assets/notificationIcon.png"
 import {useEffect, useState} from "react";
@@ -69,7 +69,7 @@ export default function Navbar() {
                 >
                     Logout
                 </button>
-                <Link to="/user/profile/1">
+                <Link to="/user/profile">
                     <img
                         src={pfp}
                         alt="profile photo"
