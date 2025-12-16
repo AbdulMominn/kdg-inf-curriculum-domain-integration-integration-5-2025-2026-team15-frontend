@@ -4,27 +4,31 @@ import cardStyle from "../styles/glass-effect.module.css"
 import homestyles from "../styles/home-page.module.css"
 import chessgamePic from "../assets/chessgameImg.jpg"
 import unogamePic from "../assets/unoimg.jpg"
-import SecurityContext from "../context/SecurityContext.ts";
-import {useContext} from "react";
 import FirstLoginModal from "../components/FirstLoginModal.tsx";
+import {useCurrentPlayer} from "../hooks/useCurrentPlayer.ts";
 
 
 export default function HomePage() {
-    const {isFirstLogin, loggedInUser} = useContext(SecurityContext);
+    const {data: player, isLoading} = useCurrentPlayer();
+    console.log(player);
+
+
+    if (isLoading) return <p>Loading your profile...</p>;
+
+    const isFirstLogin = !player
+
 
     return (
 
         <div className={styles.homeBg}>
             <Navbar/>
 
-            {isFirstLogin && (
-                <FirstLoginModal/>
-            )}
 
+            {isFirstLogin && (<FirstLoginModal/>)}
 
             <div className={homestyles.introHeader}>
 
-                <h1 style={{marginBottom: "0px"}}>Welcome {loggedInUser?.name}!</h1>
+                <h1 style={{marginBottom: "0px"}}>Welcome {player?.username}!</h1>
                 <p>Here you can find all the games you've played <br/> and the information about other games</p>
 
             </div>

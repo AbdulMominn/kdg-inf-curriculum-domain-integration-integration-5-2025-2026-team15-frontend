@@ -14,7 +14,7 @@ const WIN_WEIGHT = 0.05;
 const POINTS_PER_LEVEL = 100;
 
 export function PlayerProfileProgress({player}: PlayerProfileProgressProps) {
-    const [level, setLevel] = useState<SkillLevel>(player.settings.preferredSkillLevel || "BEGINNER");
+    const [level, setLevel] = useState<SkillLevel>(player?.settings?.preferredSkillLevel || "BEGINNER");
     const [progress, setProgress] = useState(0);
 
     const calculateScore = () => {

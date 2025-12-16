@@ -1,0 +1,63 @@
+/*left container*/
+.favGamesContainer {
+    /*background-color: #f04bff;*/
+    flex: 1;
+
+
+}
+
+
+.rightContainer {
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+}
+
+
+.notificationContainer {
+    background-color: #201d1d;
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+}
+
+.notificationPanel {
+
+    display: flex;
+
+    padding: 0.5rem 1rem 1rem 1rem;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.notificationPanelFriend {
+    /*background-color: #680909;*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+}
+
+.notificationPanelNotif {
+    /*background-color: #dd891a;*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+}
+
+
+.AchievementContainer {
+    display: flex;
+    flex-direction: column;
+    background-color: #201d1d;
+    border-radius: 20px;
+    height: 100%;
+    align-items: center;
+
+
+}

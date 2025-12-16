@@ -72,21 +72,19 @@
     width: 2px;
     padding: 2px 5px;
     border-radius: 50%;
-    border: 1px solid white;
 }
 
 /* Profile picture */
 .profile {
     width: 40px;
     height: 40px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 30%;
     cursor: pointer;
     transition: 0.2s;
 }
 
 .profile:hover {
-    border-color: #f04bff;
+    border-color: #6C316E;
 }
 
 /* Search Bar Container */
@@ -127,4 +125,113 @@ input::placeholder {
     width: auto;
     cursor: pointer;
 
+}
+
+.notificationDropdown {
+    position: absolute;
+    top: 50px;
+    right: -150px;
+    background-color: #000000;
+    padding: 1rem;
+    border-radius: 20px;
+    width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+}
+
+
+.notificationItem {
+
+    display: flex;
+    justify-content: space-between;
+    text-align: left;
+    padding: 15px;
+    border-radius: 20px;
+    cursor: pointer;
+
+}
+
+
+.notificationItem p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #ddd;
+}
+
+.dismissBtn {
+    background: transparent;
+    border: none;
+    color: #888;
+    cursor: pointer;
+}
+
+.dismissBtn:hover {
+    color: red;
+}
+
+.noNotifications {
+    padding: 10px;
+    text-align: center;
+    color: #ddd;
+}
+
+
+.notificationUnread {
+    border-left: 4px solid #6C316E;
+}
+
+
+/*GAME SEARCH CARD STYLE*/
+
+
+.searchDropdown {
+    position: absolute;
+    top: 100%;
+    left: 50px;
+    width: 400px;
+    background: rgba(0, 0, 0, 0.87);
+    border-radius: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 999;
+    padding: 10px;
+}
+
+
+.searchResultItem {
+    display: flex;
+    gap: 1.5rem;
+
+    padding: 1rem;
+    cursor: pointer;
+    border-radius: 20px;
+    text-align: left;
+    transition: background 0.2s ease;
+}
+
+.searchResultItem:hover {
+    background: rgba(108, 49, 110, 0.52);
+}
+
+
+.searchResultImage {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+
+.searchResultItem p {
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.searchResultItem h3 {
+    margin: 0px;
 }

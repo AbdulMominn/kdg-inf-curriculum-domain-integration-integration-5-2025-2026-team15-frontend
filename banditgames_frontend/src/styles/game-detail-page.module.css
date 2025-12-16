@@ -30,8 +30,8 @@ h1 {
 
 
 .mainCard {
-    background-image: linear-gradient(180deg, rgba(28, 27, 27, 0.56), rgb(0, 0, 0)),
-    url("../assets/chesscoverphoto.jpg");
+    /*background-image: linear-gradient(180deg, rgba(28, 27, 27, 0.56), rgb(0, 0, 0)),*/
+    /*url("../assets/chesscoverphoto.jpg");*/
     background-position: center;
     background-size: cover;
     padding: 1rem;
@@ -160,6 +160,7 @@ h1 {
     align-items: center;
     justify-content: center;
     gap: 3rem;
+    margin-bottom: 5rem;
 
 }
 
@@ -170,19 +171,11 @@ h1 {
 
 
 .achievementCard {
-    display: flex;
-    gap: 2rem;
     height: 100px;
     width: 380px;
-    padding: 1rem;
+    /*background-color: #213547;*/
 }
 
-.achievementImg {
-    height: 80px;
-    width: 80px;
-    object-fit: cover;
-    border-radius: 20px;
-}
 
 .achievementsSection {
     color: white;

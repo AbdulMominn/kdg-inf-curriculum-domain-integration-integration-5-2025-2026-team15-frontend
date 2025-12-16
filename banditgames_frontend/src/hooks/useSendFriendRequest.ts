@@ -1,4 +1,3 @@
-// useSendFriendRequest.ts
 import {useMutation} from "@tanstack/react-query";
 import {sendFriendRequest} from "../services/apiBackend";
 

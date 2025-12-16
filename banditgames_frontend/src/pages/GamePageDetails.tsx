@@ -3,17 +3,41 @@ import Navbar from "../components/Navbar.tsx";
 import homeStyles from "../styles/home-page.module.css";
 import gameDetailStyle from "../styles/game-detail-page.module.css";
 import {Carousel} from "../components/Carousel.tsx";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {useParams} from "react-router-dom";
 import {MdOutlineStarPurple500} from "react-icons/md";
 import AchievementCard from "../components/AchievementCard.tsx";
 import {useGameById} from "../hooks/useGameById.ts";
+import defaultBg from "../assets/defaultCoverPhoto.gif";
+import {useNavigate} from "react-router";
+import {useToggleFavoriteGame} from "../hooks/useToggleFavoriteGame.ts";
+
+import {useCurrentPlayer} from "../hooks/useCurrentPlayer.ts";
 
 export default function GameDetailsPage() {
     const {gameId} = useParams<{ gameId: string }>();
+    const {data: player} = useCurrentPlayer()
+    const navigate = useNavigate();
     const {data: game, isLoading} = useGameById(gameId);
-    const [isFavorite, setIsFavorite] = useState(false);
+    const {addFavorite, removeFavorite} = useToggleFavoriteGame();
+
+    const [isFavorite, setIsFavorite] = useState(
+        !!gameId && player?.settings?.favoriteGames?.includes(gameId)
+    );
+
+    useEffect(() => {
+        setIsFavorite(
+            !!gameId && player?.settings?.favoriteGames?.includes(gameId)
+        );
+    }, [player, gameId]);
+
     const [activeTab, setActiveTab] = useState<"screenshots" | "achievements">("screenshots");
+
+    const backgroundImage =
+        game?.images?.length > 0
+            ? game.images[0]
+            : defaultBg;
+
 
     if (isLoading) return <p className="text-white">Loading game...</p>;
     if (!game) return <p className="text-white">Finding Game</p>;
@@ -26,7 +50,12 @@ export default function GameDetailsPage() {
 
             <div className={gameDetailStyle.parentContainer}>
 
-                <div className={gameDetailStyle.mainCard}>
+                <div className={gameDetailStyle.mainCard} style={{
+                    backgroundImage: `
+                    linear-gradient(180deg, rgba(28, 27, 27, 0.56),rgb(0, 0, 0)),
+                    url(${backgroundImage})
+        `
+                }}>
 
                     <div className={gameDetailStyle.mainCardChildDev}>
                         {/* 1st side / Image */}
@@ -96,17 +125,34 @@ export default function GameDetailsPage() {
                             </div>
 
                             <div className={gameDetailStyle.mainCardChildThirdSideButtonsDiv}>
-                                <button className={gameDetailStyle.mainCardChildThirdSideButtonPlay}>Play</button>
-                                <button onClick={() => setIsFavorite(!isFavorite)}>
+                                <button className={gameDetailStyle.mainCardChildThirdSideButtonPlay}
+                                        onClick={() => navigate(`/user/lobby/${game.id}`)}
+                                >Play
+                                </button>
+                                <button
+                                    onClick={() => {
+                                        if (!gameId) return;
+
+                                        if (isFavorite) {
+                                            setIsFavorite(false);          // 👈 instant UI update
+                                            removeFavorite.mutate(gameId);
+                                        } else {
+                                            setIsFavorite(true);           // 👈 instant UI update
+                                            addFavorite.mutate(gameId);
+                                        }
+                                    }}
+                                >
                                     <MdOutlineStarPurple500
                                         size={35}
                                         style={{
                                             cursor: "pointer",
                                             color: isFavorite ? "#e4b348" : "gray",
-                                            transition: "color 0.5s ease",
+                                            transition: "color 0.3s ease",
                                         }}
                                     />
                                 </button>
+
+
                             </div>
 
 

@@ -3,8 +3,6 @@ import SecurityContext from './SecurityContext'
 import {isExpired} from 'react-jwt'
 import Keycloak from 'keycloak-js'
 import type {User} from "../model/user.ts"
-import type {Player} from "../model/Player.ts";
-import {createPlayerApi, getPlayerMe} from "../services/apiBackend.ts";
 
 
 const keycloakConfig = {
@@ -17,7 +15,6 @@ export const keycloak: Keycloak = new Keycloak(keycloakConfig)
 
 export default function SecurityContextProvider({children}: PropsWithChildren) {
     const [loggedInUser, setLoggedInUser] = useState<User | undefined>(undefined)
-    const [player, setPlayer] = useState<Player | undefined>(undefined);
     const [isInitialised, setIsInitialised] = useState(false)
 
 
@@ -32,7 +29,6 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
 
     keycloak.onAuthSuccess = () => {
         updateUserFromToken()
-        fetchPlayer();
 
     }
 
@@ -43,7 +39,6 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
     keycloak.onTokenExpired = () => {
         keycloak.updateToken(-1).then(function () {
             updateUserFromToken()
-            fetchPlayer()
         })
     }
 
@@ -58,8 +53,6 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
 
     function clearUserState() {
         setLoggedInUser(undefined);
-        setPlayer(undefined);
-        setIsFirstLogin(false);
     }
 
     function isAuthenticated() {
@@ -79,35 +72,6 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
         })
     }
 
-    const [isFirstLogin, setIsFirstLogin] = useState(false);
-
-    async function fetchPlayer() {
-        try {
-            const data = await getPlayerMe();
-            setPlayer(data);
-            setIsFirstLogin(data.displayName == null);
-            console.log("PLAYER LOADED:", data);
-        } catch (err: any) {
-            if (err.response?.status === 404) {
-                console.log("FIRST LOGIN");
-                setPlayer(undefined);
-                setIsFirstLogin(true);
-                return;
-            }
-            console.error("Failed to load player", err);
-        }
-    }
-
-
-    async function createPlayer(payload) {
-        try {
-            await createPlayerApi(payload);
-            await fetchPlayer();
-        } catch (err) {
-            console.error("Failed to create player", err);
-        }
-    }
-
 
     return (
         <SecurityContext.Provider
@@ -115,12 +79,8 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
                 isInitialised,
                 isAuthenticated,
                 loggedInUser,
-                player,
-                isFirstLogin,
                 login,
                 logout,
-                createPlayer
-
             }}
         >
             {children}

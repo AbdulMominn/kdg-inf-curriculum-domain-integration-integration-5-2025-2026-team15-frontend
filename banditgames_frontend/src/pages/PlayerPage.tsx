@@ -1,63 +1,94 @@
-import bg from "../styles/backgrounds.module.css"
 import styles from "../styles/navbar.module.css";
-import {HiMiniPencilSquare} from "react-icons/hi2";
 import {BsPersonVcardFill} from "react-icons/bs";
 import {IoMdCloudDone} from "react-icons/io";
 import cardStyle from "../styles/glass-effect.module.css"
+import ProfileStyle from "../styles/player-profile.module.css"
+import SliderStyle from "../styles/first-login-modal-style.module.css"
 import {FaArrowDownShortWide, FaArrowUpShortWide} from "react-icons/fa6";
 import {MdGames} from "react-icons/md";
 import {PlayerProfileProgress} from "../components/PlayerProgress.tsx";
-import {FaEquals} from "react-icons/fa";
-import {useContext, useState} from "react";
+import {FaArrowLeft, FaEquals} from "react-icons/fa";
+import {useContext, useEffect, useState} from "react";
 import SecurityContext from "../context/SecurityContext.ts";
+import {useNavigate} from "react-router";
+import {useCurrentPlayer} from "../hooks/useCurrentPlayer.ts";
+import {useFavoriteGames} from "../hooks/useFavoriteGames.ts";
+import {FavouriteGameCard} from "../components/FavouriteGameCard.tsx";
+import gameDetailStyle from "../styles/game-detail-page.module.css";
+import AchievementCard from "../components/AchievementCard.tsx";
 
 
 export default function PlayerPage() {
-    const [avatarUrl, setAvatarUrl] = useState("https://avatar.iran.liara.run/public/1");
-    const [showAvatarSelector, setShowAvatarSelector] = useState(false);
-    const {player, isInitialised} = useContext(SecurityContext);
+    const {isInitialised} = useContext(SecurityContext);
+    const {data: player} = useCurrentPlayer();
+    const {games, isLoading} = useFavoriteGames();
+    const navigate = useNavigate();
+    const [friendRequestsEnabled, setFriendRequestsEnabled] = useState(false);
+    const [notificationsEnabled, setNotificationsEnabled] = useState(false);
+
+
+    useEffect(() => {
+        if (player?.settings) {
+            setFriendRequestsEnabled(player.settings.friendRequestsEnabled);
+            setNotificationsEnabled(player.settings.notificationsEnabled);
+        }
+    }, [player]);
+
 
     if (!isInitialised) return <div>Loading auth...</div>;
     if (!player) return <div>Loading player...</div>;
 
+    const achievements = player?.achievements ?? [];
 
     return (
-        <div className={bg.PlayerPageBg} style={{height: "100vh", padding: "2rem"}}>
+        <div style={{background: "linear-gradient(rgba(0, 0, 0, 0.46), rgb(0, 0, 0))", padding: "2rem"}}>
 
             <div style={{
                 padding: "1rem",
-                height: "65%",
                 display: "flex",
                 gap: "2rem",
-                flexWrap: "wrap"
+                flexWrap: "wrap",
+                justifyContent: "space-between",
             }}>
 
-                {/*Right SIDE*/}
-                <div style={{width: "55%", display: "flex", flexDirection: "column", gap: "1rem"}}>
+                {/*Left SIDE*/}
+                <div style={{
 
-                    <div style={{display: "flex", padding: "1rem", justifyContent: "center"}}>
+                    flex: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "1rem",
+                }}>
+
+                    <div style={{display: "flex", justifyContent: "center"}}>
+
+                        <h2
+                            onClick={() => navigate("/user/home")}
+                            style={{position: "absolute", left: "20px"}}
+                        ><FaArrowLeft/></h2>
+
+
                         <img
-                            src={avatarUrl}
+                            src={player?.avatarUrl}
                             alt="profile photo"
-                            className={styles.profile}
+                            className={styles.profile + " " + cardStyle.simpleBlurCard}
                             style={{height: "80px", width: "80px"}}
                         />
-                        <h2 style={{
-                            position: "absolute", left: "33%"
-                        }} onClick={() => setShowAvatarSelector(true)}><HiMiniPencilSquare/></h2>
-
-
                     </div>
 
 
-                    <h3 style={{margin: "0px"}}>{player?.displayName}</h3>
+                    <div>
+                        <h3 style={{margin: "0px"}}>{player?.displayName}</h3>
+                        <p>@{player?.username}</p>
+                    </div>
+
 
                     <div style={{
                         display: "flex", flexDirection: "column", paddingLeft: "1rem",
                         alignItems: "flex-start"
                     }}>
 
-                        <h1>Short description of the player or Bio of the player</h1>
+                        <h1>{player?.bio}</h1>
 
                         <div style={{
                             display: "flex", gap: "2rem", marginTop: "15px", justifyContent: "center",
@@ -100,13 +131,15 @@ export default function PlayerPage() {
                 </div>
 
 
-                {/*left SIDE*/}
+                {/*Right SIDE*/}
                 <div style={{
                     display: "flex",
-                    padding: "0 4rem 4rem 5rem",
+
                     flexDirection: "column",
-                    width: "30%",
                     gap: "1rem",
+                    flex: "0 0 34%",
+                    minWidth: "320px",
+                    maxWidth: "100%"
                 }}>
 
                     <div style={{padding: "1rem"}}
@@ -124,7 +157,7 @@ export default function PlayerPage() {
                         <div style={{padding: "1rem", width: "50%"}}
                              className={cardStyle.simpleBlurCard}>
                             <div style={{display: "flex", gap: "2rem", color: "green"}}>
-                                <h1>{player?.stats.wins}</h1>
+                                <h1>{player?.stats?.wins}</h1>
                                 <h1 style={{position: "absolute", right: "20px"}}><FaArrowUpShortWide/></h1>
                             </div>
 
@@ -145,7 +178,7 @@ export default function PlayerPage() {
                     <div style={{padding: "1rem"}}
                          className={cardStyle.simpleBlurCard}>
                         <div style={{display: "flex", color: "#9c999c"}}>
-                            <h1>{player?.stats.draws}</h1>
+                            <h1>{player?.stats?.draws}</h1>
                             <h1 style={{position: "absolute", right: "20px"}}><FaEquals/></h1>
                         </div>
 
@@ -158,89 +191,96 @@ export default function PlayerPage() {
 
             </div>
 
-            <div style={{display: "flex", backgroundColor: "blue", justifyContent: "space-between"}}>
-                <h1>Favourite Games</h1>
+            <div style={{
+                display: "flex",
+                justifyContent: "space-between",
+                padding: "1rem",
+                flexWrap: "wrap"
+            }}>
 
-                <div>
-                    <div style={{backgroundColor: "red"}}>
-                        <h1>Notification panel</h1>
+                {/*Left Container*/}
+                <div className={ProfileStyle.favGamesContainer}>
+                    <h1>Favourite Games</h1>
+                    <div style={{display: "flex", gap: "1rem", flexWrap: "wrap", justifyContent: "center"}}>
+                        {isLoading && <p>Loading favourite games...</p>}
+                        {!isLoading && games.length === 0 && (
+                            <p>No favourite games yet.</p>
+                        )}
+
+                        {games.map((game) => (
+                            <FavouriteGameCard
+                                key={game.id}
+                                game={{
+                                    id: game.id,
+                                    title: game.name,
+                                    imageUrl: game.thumbnailUrl,
+                                    description: game.description,
+                                    genre: game.genre,
+                                    minPlayers: game.configuration?.minPlayers ?? 1,
+                                    maxPlayers: game.configuration?.maxPlayers ?? 4,
+                                }}
+                            />
+                        ))}
+
+                    </div>
+                </div>
+
+
+                {/*Right Container*/}
+                <div className={ProfileStyle.rightContainer}>
+                    {/*Notification panel*/}
+                    <div className={ProfileStyle.notificationContainer}>
+                        <h2>Notification Settings</h2>
+                        <div className={ProfileStyle.notificationPanel}>
+
+                            <div className={ProfileStyle.notificationPanelFriend}>
+                                <span>Enable Notifications</span>
+                                <label className={SliderStyle.toggle}>
+                                    <input
+                                        type="checkbox"
+                                        checked={notificationsEnabled}
+                                        onChange={alert}
+                                    />
+                                    <span className={SliderStyle.slider}></span>
+                                </label>
+                            </div>
+
+                            <div className={ProfileStyle.notificationPanelNotif}>
+                                <span>Allow Friend Requests</span>
+                                <label className={SliderStyle.toggle}>
+                                    <input
+                                        type="checkbox"
+                                        checked={friendRequestsEnabled}
+                                        onChange={alert}
+                                    />
+                                    <span className={SliderStyle.slider}></span>
+                                </label>
+                            </div>
+
+
+                        </div>
                     </div>
 
-                    <h1>Achievements</h1>
+
+                    <div className={ProfileStyle.AchievementContainer}>
+                        <h1>Achievements</h1>
+
+                        {achievements.length === 0 && (
+                            <p>No achievements yet.</p>
+                        )}
+
+                        <div className={gameDetailStyle.achievementsGrid}>
+                            {achievements.map((ach: any) => (
+                                <AchievementCard key={ach.id} achievement={ach}/>
+                            ))}
+                        </div>
+
+                    </div>
+
 
                 </div>
 
             </div>
-
-            {showAvatarSelector && (
-                <div style={{
-                    position: "fixed",
-                    top: 0,
-                    left: 0,
-                    width: "100%",
-                    height: "100%",
-                    background: "rgba(0,0,0,0.5)",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    zIndex: 999
-                }}>
-                    <div style={{
-                        background: "#201e1e",
-                        padding: "20px",
-                        borderRadius: "10px",
-                        width: "350px",
-                        maxHeight: "400px",
-                        overflowY: "auto"
-                    }}>
-                        <h2>Select an Avatar</h2>
-
-                        <div style={{
-                            display: "flex",
-                            flexWrap: "wrap",
-                            gap: "10px",
-                            marginTop: "15px"
-                        }}>
-                            {Array.from({length: 20}).map((_, i) => {
-                                const url = `https://avatar.iran.liara.run/public/${i + 1}`;
-                                return (
-                                    <img
-                                        key={i}
-                                        src={url}
-                                        alt=""
-                                        onClick={() => {
-                                            setAvatarUrl(url);
-                                            setShowAvatarSelector(false);
-                                        }}
-                                        style={{
-                                            width: "70px",
-                                            height: "70px",
-                                            borderRadius: "50%",
-                                            cursor: "pointer",
-                                            border: "2px solid transparent"
-                                        }}
-                                    />
-                                );
-                            })}
-                        </div>
-
-                        <button
-                            onClick={() => setShowAvatarSelector(false)}
-                            style={{
-                                marginTop: "20px",
-                                padding: "8px 14px",
-                                background: "#562f5b",
-                                color: "white",
-                                border: "none",
-                                borderRadius: "6px",
-                                cursor: "pointer"
-                            }}
-                        >
-                            Close
-                        </button>
-                    </div>
-                </div>
-            )}
 
 
         </div>

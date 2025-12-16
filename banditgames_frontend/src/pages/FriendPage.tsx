@@ -3,28 +3,45 @@ import friendPageStyle from "../styles/friends-page.module.css"
 import friendIcon from "../assets/high-five.png"
 import profilePic from "../assets/profile picture default.png"
 import CardStyle from "../styles/glass-effect.module.css"
-import {useState} from "react";
+import {useContext, useState} from "react";
 import {usePlayers} from "../hooks/usePlayers.ts";
 import {usePlayerFriends} from "../hooks/usePlayerFriends.ts";
 import {useSendFriendRequest} from "../hooks/useSendFriendRequest.ts";
+import {usePlayerNotifications} from "../hooks/usePlayerNotifications.ts";
+
+import FriendRequestCard from "../components/FriendRequestCard.tsx";
+import {useRejectNotification} from "../hooks/useRejectNotification.ts";
+import {useAcceptNotification} from "../hooks/useAcceptNotification.ts";
+import SecurityContext from "../context/SecurityContext.ts";
+import {useRemoveFriend} from "../hooks/useRemoveFriend.ts";
 
 export default function FriendPage() {
+    const {loggedInUser} = useContext(SecurityContext)
     const {data: players} = usePlayers()
+    const {data: notifications} = usePlayerNotifications()
+    const removeFriend = useRemoveFriend();
+    const acceptNotification = useAcceptNotification();
+    const rejectNotification = useRejectNotification();
     const [isModalOpen, setIsModalOpen] = useState(false);
     const {data: friends} = usePlayerFriends();
     const [searchTerm, setSearchTerm] = useState("");
     const sendRequest = useSendFriendRequest();
-
+    const friendRequests = notifications?.filter(
+        n =>
+            n.type === "FRIEND_REQUEST" &&
+            (n.status === "DELIVERED" || n.status === "READ" || n.status === "DISMISSED")
+    );
 
     const handleOpenModal = () => setIsModalOpen(true);
     const handleCloseModal = () => setIsModalOpen(false);
 
 
-    const friendIds = (friends ?? []).map(f => f.playerId);
+    const friendIds = (friends ?? []).map(f => f.id);
 
 
     const filteredPlayers = (players ?? [])
-        .filter(p => !friendIds.includes(p.playerId)) // not your friend
+        .filter(p => p.id !== loggedInUser?.id) // we have to filter ourselves
+        .filter(p => !friendIds.includes(p.id))
         .filter(p => {
             const term = searchTerm.toLowerCase();
             return (
@@ -72,11 +89,25 @@ export default function FriendPage() {
 
                         {/*Friends List*/}
                         {(friends ?? []).map(friend => (
-                            <div key={friend.playerId} className={CardStyle.simpleBlurCard}>
+                            <div key={friend.id} className={CardStyle.simpleBlurCard}>
 
                                 <div className={friendPageStyle.childDivLeftChildImg}>
                                     <img src={profilePic} alt="friend avatar" style={{width: "60px"}}/>
-                                    <button>Remove Friend</button>
+                                    <button
+                                        onClick={() => {
+                                            if (!window.confirm(`Remove ${friend.username} from friends?`)) {
+                                                return;
+                                            }
+
+                                            removeFriend.mutate(friend.id, {
+                                                onError: () => {
+                                                    alert("Failed to remove friend");
+                                                }
+                                            });
+                                        }}
+
+                                    >Remove Friend
+                                    </button>
                                 </div>
 
                                 <div style={{textAlign: "left"}}>
@@ -108,7 +139,18 @@ export default function FriendPage() {
                         {/*Friend Requests*/}
                         <div className={friendPageStyle.childDivRightSecondContainer}>
                             <h1>Friend Requests</h1>
-                            <p>No friend requests yet</p>
+
+                            {friendRequests && friendRequests.length > 0 ? (friendRequests.map(n => (
+                                    <FriendRequestCard
+                                        key={n.id}
+                                        notification={n}
+                                        onAccept={(id) => acceptNotification.mutate(id)}
+                                        onReject={(id) => rejectNotification.mutate(id)}
+                                    />
+                                ))
+                            ) : (
+
+                                <p>No friend requests yet</p>)}
                         </div>
 
 
@@ -121,7 +163,6 @@ export default function FriendPage() {
 
             {/* Modal */}
             {isModalOpen && (
-
 
                 <div className={friendPageStyle.modalOverlay} onClick={handleCloseModal}>
                     <div className={friendPageStyle.modalContent} onClick={e => e.stopPropagation()}>
@@ -136,7 +177,7 @@ export default function FriendPage() {
                         <div className={friendPageStyle.searchResults}>
                             {filteredPlayers.length > 0 ? (
                                 filteredPlayers.map(player => (
-                                    <div key={player.playerId} className={friendPageStyle.searchResultItem}>
+                                    <div key={player.id} className={friendPageStyle.searchResultItem}>
                                         <img
                                             src={profilePic}
                                             alt={player.displayName}
@@ -149,6 +190,7 @@ export default function FriendPage() {
 
                                         <button
                                             className={friendPageStyle.sendRequestBtn}
+
                                             onClick={() => {
                                                 sendRequest.mutate(
                                                     {recipientId: player.id},
@@ -161,7 +203,8 @@ export default function FriendPage() {
                                                         }
                                                     }
                                                 );
-                                            }}
+                                            }
+                                            }
                                         >
                                             Send Request
                                         </button>
@@ -176,7 +219,6 @@ export default function FriendPage() {
                         <button onClick={handleCloseModal} className={friendPageStyle.closeModalBtn}>Close</button>
                     </div>
                 </div>
-
 
             )}
 

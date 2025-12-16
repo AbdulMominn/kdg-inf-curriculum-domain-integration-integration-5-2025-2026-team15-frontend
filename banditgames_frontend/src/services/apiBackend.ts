@@ -25,6 +25,11 @@ export async function getAllPlayers() {
     return data;
 }
 
+export async function getPlayerById(playerId: string) {
+    const {data} = await axiosClient.get(`/api/players/${playerId}`);
+    return data;
+}
+
 
 export async function getPlayerByUsername(username: string) {
     const {data} = await axiosClient.get(`/api/players/username/${username}`);
@@ -44,4 +49,42 @@ export async function sendFriendRequest(payload: { recipientId: string }) {
     );
     return data;
 }
+
+export async function getPlayerNotifications() {
+    const {data} = await axiosClient.get(`/api/notifications`);
+    return data;
+}
+
+export async function acceptNotification(notificationId: string) {
+    return axiosClient.post(`/api/notifications/${notificationId}/accept`);
+}
+
+export async function rejectNotification(notificationId: string) {
+    return axiosClient.post(`/api/notifications/${notificationId}/reject`);
+}
+
+export async function dismissNotification(notificationId: string) {
+    return axiosClient.post(`/api/notifications/${notificationId}/dismiss`);
+}
+
+export async function markNotificationAsRead(notificationId: string) {
+    return axiosClient.post(`/api/notifications/${notificationId}/read`);
+}
+
+
+export async function removeFriend(friendId: string): Promise<void> {
+    await axiosClient.delete(`/api/players/me/friends/${friendId}`);
+}
+
+export async function addFavoriteGame(gameId: string): Promise<void> {
+    await axiosClient.post(`/api/players/me/favorites/${gameId}`);
+}
+
+export async function removeFavoriteGame(gameId: string): Promise<void> {
+    await axiosClient.delete(`/api/players/me/favorites/${gameId}`);
+}
+
+
+
+
 

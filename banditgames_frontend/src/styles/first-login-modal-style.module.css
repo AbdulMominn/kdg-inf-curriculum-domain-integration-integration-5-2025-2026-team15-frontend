@@ -149,3 +149,33 @@
     background-color: #79337a;
     transform: translateY(-2px);
 }
+
+.pfpDiv {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+}
+
+.pfpDiv > img {
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    height: 80px;
+    width: 80px;
+    border-radius: 50%;
+    margin-left: 35px
+
+}
+
+.pfpDiv > h2 {
+    height: 24px;
+    transition: 0.2s;
+
+
+}
+
+.pfpDiv > h2:hover {
+    scale: 1.08;
+    color: #79337a;
+
+}
+

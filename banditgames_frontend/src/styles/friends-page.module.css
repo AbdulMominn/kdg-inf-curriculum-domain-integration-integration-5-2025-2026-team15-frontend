@@ -168,9 +168,16 @@
 }
 
 
-.sendRequestBtn {
+.sendRequestBtn, .rejectRequestBtn {
     height: 40px;
     width: auto;
+}
+
+
+.rejectRequestBtn:hover {
+    background-color: darkred;
+    border-color: transparent;
+    color: white;
 }
 
 .sendRequestBtn:hover {

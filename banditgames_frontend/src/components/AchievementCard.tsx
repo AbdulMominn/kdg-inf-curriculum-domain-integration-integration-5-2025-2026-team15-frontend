@@ -7,14 +7,7 @@ interface AchievementCardProps {
 
 export default function AchievementCard({achievement}: AchievementCardProps) {
     return (
-        <div className={cardStyle.glassCard + gameDetailStyle.achievementCard}>
-            <div>
-                <img
-                    src={achievement.imageUrl}
-                    alt={achievement.achievementName}
-                    className={gameDetailStyle.achievementImg}
-                />
-            </div>
+        <div className={cardStyle.simpleBlurCard + " " + gameDetailStyle.achievementCard}>
             <div>
                 <h3>{achievement.achievementName}</h3>
                 <p>{achievement.achievementDescription}</p>
