@@ -39,3 +39,21 @@
 
 }
 
+.addGamePageRegisterParent {
+    /*background-color: yellow;*/
+    display: flex;
+    justify-content: center;
+
+}
+
+.registerForm {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 1rem;
+    font-weight: bold;
+
+}
+
