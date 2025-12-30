@@ -187,3 +187,38 @@ h1 {
     flex-wrap: wrap;
     gap: 2rem;
 }
+
+.achievementCard {
+    min-width: 300px;
+    max-width: 400px;
+    flex: 1;
+}
+
+.achievementOwned {
+    border: 2px solid #4CAF50;
+    background: rgba(76, 175, 80, 0.1);
+}
+
+.achievementStatus {
+    margin-top: 0.5rem;
+}
+
+.ownedBadge {
+    background: #4CAF50;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.friendsSection {
+    margin-top: 0.5rem;
+}
+
+.friendsText {
+    font-size: 0.9rem;
+    color: #ccc;
+    margin: 0;
+    font-style: italic;
+}

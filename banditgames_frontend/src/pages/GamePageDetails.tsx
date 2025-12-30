@@ -14,6 +14,8 @@ import {useToggleFavoriteGame} from "../hooks/useToggleFavoriteGame.ts";
 
 import {useCurrentPlayer} from "../hooks/useCurrentPlayer.ts";
 import {useCreateLobby} from "../hooks/useCreateLobby.ts";
+import {usePlayerFriends} from "../hooks/usePlayerFriends.ts";
+import {usePlayers} from "../hooks/usePlayers.ts";
 
 export default function GameDetailsPage() {
     const {gameId} = useParams<{ gameId: string }>();
@@ -22,6 +24,8 @@ export default function GameDetailsPage() {
     const {data: game, isLoading} = useGameById(gameId);
     const {addFavorite, removeFavorite} = useToggleFavoriteGame();
     const createLobbyMutation = useCreateLobby();
+    const {data: friends} = usePlayerFriends();
+    const {data: allPlayers} = usePlayers();
 
 
     const [isFavorite, setIsFavorite] = useState(
@@ -46,6 +50,23 @@ export default function GameDetailsPage() {
     if (!game) return <p className="text-white">Finding Game</p>;
 
     const {configuration, achievements = []} = game;
+
+    // Helper function to check achievement ownership
+    const getAchievementInfo = (achievement: any) => {
+        const playerAchievements = player?.achievements ?? [];
+        const isOwned = playerAchievements.some((pa: any) => pa.id === achievement.id);
+
+        // Find friends who have this achievement
+        const friendsWithAchievement = (friends ?? []).filter((friend: any) => {
+            const friendAchievements = friend.achievements ?? [];
+            return friendAchievements.some((fa: any) => fa.id === achievement.id);
+        });
+
+        return {
+            isOwned,
+            friendsWithAchievement
+        };
+    };
 
     return (
         <div className={styles.gameDetailPage}>
@@ -215,9 +236,17 @@ export default function GameDetailsPage() {
                     <div className={gameDetailStyle.achievementsSection}>
                         <h2>Achievements</h2>
                         <div className={gameDetailStyle.achievementsGrid}>
-                            {achievements.map((ach: any) => (
-                                <AchievementCard key={ach.id} achievement={ach}/>
-                            ))}
+                            {achievements.map((ach: any) => {
+                                const { isOwned, friendsWithAchievement } = getAchievementInfo(ach);
+                                return (
+                                    <AchievementCard
+                                        key={ach.id}
+                                        achievement={ach}
+                                        isOwned={isOwned}
+                                        friendsWithAchievement={friendsWithAchievement}
+                                    />
+                                );
+                            })}
                         </div>
                     </div>
                 )}
