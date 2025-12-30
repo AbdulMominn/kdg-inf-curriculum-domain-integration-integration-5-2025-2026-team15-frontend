@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import {useCurrentPlayer} from "../hooks/useCurrentPlayer";
 import {usePlayerFriends} from "../hooks/usePlayerFriends";
-import {inviteToLobby} from "../services/apiBackend";
+import {inviteToLobby, getLobbyById} from "../services/apiBackend";
 import styles from "../styles/invite-modal-lobby-style.module.css";
 import {useLeaveLobby} from "../hooks/useLeaveLobby.ts";
 import {useToggleReady} from "../hooks/useToggleReady.ts";
@@ -44,6 +44,22 @@ export default function InviteModal({
             }]);
         }
     }, [player]);
+    
+    useEffect(() => {
+        const interval = setInterval(async () => {
+            const lobby = await getLobbyById(lobbyId);
+            console.log(lobby)
+            setPlayerStates(lobby.players.map(p => ({
+                id: p.id, 
+                name: p.username, 
+                avatarUrl: p.avatarUrl,
+                ready: p.ready
+            })));
+            
+        }, 1000);
+        
+        return () => clearInterval(interval);
+    }, [lobbyId]);
 
     // Change 2: Handle inviting friends
     const handleInvite = async (friendId: string, friendName: string, friendAvatar?: string) => {
