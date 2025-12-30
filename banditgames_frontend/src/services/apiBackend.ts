@@ -119,6 +119,10 @@ export async function toggleLobby(lobbyId: string) {
     await axiosClient.post(`/api/lobbies/${lobbyId}/ready`);
 }
 
+export async function startGame(lobbyId: string) {
+    await axiosClient.post(`/api/lobbies/${lobbyId}/start`);
+}
+
 
 export interface RegisterGamePayload {
     name: string;

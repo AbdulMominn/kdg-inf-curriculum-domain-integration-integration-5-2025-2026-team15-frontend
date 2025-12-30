@@ -5,6 +5,7 @@ import {inviteToLobby, getLobbyById} from "../services/apiBackend";
 import styles from "../styles/invite-modal-lobby-style.module.css";
 import {useLeaveLobby} from "../hooks/useLeaveLobby.ts";
 import {useToggleReady} from "../hooks/useToggleReady.ts";
+import {useStartGame} from "../hooks/useStartGame.ts";
 
 interface InviteModalProps {
     lobbyId: string;
@@ -24,6 +25,7 @@ export default function InviteModal({
 
     const leaveMutation = useLeaveLobby(lobbyId, onClose);
     const toggleReadyMutation = useToggleReady(lobbyId);
+    const startGameMutation = useStartGame();
 
     const [invitedIds, setInvitedIds] = useState<string[]>([]);
     const [playerStates, setPlayerStates] = useState<{
@@ -55,10 +57,16 @@ export default function InviteModal({
                 ready: p.isReady
             })));
             
+            // Check if game URLs are available and redirect current player
+            if (lobby?.playerGameUrls && player?.id && lobby.playerGameUrls[player.id]) {
+                const gameUrl = lobby.playerGameUrls[player.id];
+                console.log('Game started! Redirecting to:', gameUrl);
+                window.location.href = gameUrl;
+            }
         }, 1000);
         
         return () => clearInterval(interval);
-    }, [lobbyId]);
+    }, [lobbyId, player?.id]);
 
     // Change 2: Handle inviting friends
     const handleInvite = async (friendId: string, friendName: string, friendAvatar?: string) => {
@@ -85,6 +93,19 @@ export default function InviteModal({
 
     // Change 4: Check if all players are ready
     const allReady = playerStates.length > 1 && playerStates.every(p => p.ready);
+
+    const handleStartGame = () => {
+        startGameMutation.mutate(lobbyId, {
+            onSuccess: () => {
+                console.log('Game started successfully');
+                // The polling will handle the redirection when playerGameUrls become available
+            },
+            onError: (error) => {
+                console.error('Failed to start game:', error);
+                alert('Failed to start game. Please try again.');
+            }
+        });
+    };
 
     return (
         <div className={styles.modalBackdrop}>
@@ -134,7 +155,15 @@ export default function InviteModal({
                 </div>
 
                 {/* Change 7: Show Start Game button if all ready */}
-                {allReady && <button className={styles.startButton}>Start Game</button>}
+                {allReady && (
+                    <button
+                        className={styles.startButton}
+                        onClick={handleStartGame}
+                        disabled={startGameMutation.isPending}
+                    >
+                        {startGameMutation.isPending ? 'Starting...' : 'Start Game'}
+                    </button>
+                )}
 
                 {/* Change 8: Exit button */}
                 <button className={styles.closeButton} onClick={() => leaveMutation.mutate()}>
