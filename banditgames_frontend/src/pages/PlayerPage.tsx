@@ -213,7 +213,7 @@ export default function PlayerPage() {
                                 game={{
                                     id: game.id,
                                     title: game.name,
-                                    imageUrl: game.thumbnailUrl,
+                                    imageUrl: game.images[0],
                                     description: game.description,
                                     genre: game.genre,
                                     minPlayers: game.configuration?.minPlayers ?? 1,

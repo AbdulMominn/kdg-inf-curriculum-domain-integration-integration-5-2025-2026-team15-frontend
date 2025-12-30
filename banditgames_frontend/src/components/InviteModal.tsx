@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import {useCurrentPlayer} from "../hooks/useCurrentPlayer";
 import {usePlayerFriends} from "../hooks/usePlayerFriends";
-import {inviteToLobby, getLobbyById} from "../services/apiBackend";
+import {getLobbyById, inviteToLobby} from "../services/apiBackend";
 import styles from "../styles/invite-modal-lobby-style.module.css";
 import {useLeaveLobby} from "../hooks/useLeaveLobby.ts";
 import {useToggleReady} from "../hooks/useToggleReady.ts";
@@ -13,12 +13,7 @@ interface InviteModalProps {
     onOpponentJoined: (opponentName: string, opponentAvatarUrl?: string) => void;
 }
 
-export default function InviteModal({
-                                        lobbyId,
-                                        maxPlayers = 2,
-                                        onClose,
-                                        onOpponentJoined
-                                    }: InviteModalProps) {
+export default function InviteModal({lobbyId, maxPlayers = 2, onClose, onOpponentJoined}: InviteModalProps) {
     const {data: player} = useCurrentPlayer();
     const {data: friends} = usePlayerFriends();
 
@@ -44,19 +39,19 @@ export default function InviteModal({
             }]);
         }
     }, [player]);
-    
+
     useEffect(() => {
         const interval = setInterval(async () => {
             const lobby = await getLobbyById(lobbyId);
             setPlayerStates((lobby?.participants ?? []).map(p => ({
-                id: p.playerId, 
-                name: p.displayName, 
+                id: p.playerId,
+                name: p.displayName,
                 avatarUrl: null,
                 ready: p.isReady
             })));
-            
+
         }, 1000);
-        
+
         return () => clearInterval(interval);
     }, [lobbyId]);
 

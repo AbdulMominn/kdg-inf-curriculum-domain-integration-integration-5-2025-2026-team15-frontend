@@ -124,11 +124,19 @@ export interface RegisterGamePayload {
     name: string;
     backendUrl: string;
     genre: string;
+    images: string[];
+    minPlayers: number;
+    maxPlayers: number;
+    estimatedPlaytimeMinutes: number;
+    rules: string;
+    description: string;
 }
 
+
 export interface RegisterGameResponse {
-    id: string;
+    gameId: string;
 }
+
 
 export interface UpdateGamePayload {
     name: string;

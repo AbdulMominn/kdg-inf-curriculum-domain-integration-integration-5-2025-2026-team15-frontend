@@ -36,7 +36,7 @@ export default function GamesPage() {
                                 id={game.id}
                                 name={game.name}
                                 creator={game.author}
-                                thumbnailUrl={game.thumbnailUrl}
+                                thumbnailUrl={game.images[0]}
                             />
                         ))}
                     </div>

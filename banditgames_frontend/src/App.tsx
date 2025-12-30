@@ -10,7 +10,7 @@ import GameDetailsPage from "./pages/GamePageDetails.tsx";
 import PlayerPage from "./pages/PlayerPage.tsx";
 import FriendPage from "./pages/FriendPage.tsx";
 import LobbyPage from "./pages/LobbyPage.tsx";
-import AddGamePage from "./pages/AddGamePage.tsx";
+import {AddGamePage} from "./pages/AddGamePage.tsx";
 
 
 const queryClient = new QueryClient()

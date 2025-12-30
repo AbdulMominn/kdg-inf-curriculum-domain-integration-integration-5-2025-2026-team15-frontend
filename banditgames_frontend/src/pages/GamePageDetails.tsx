@@ -86,7 +86,7 @@ export default function GameDetailsPage() {
                         <div>
                             <img
                                 className={gameDetailStyle.mainCardChildFirstSideImg}
-                                src={game.thumbnailUrl}
+                                src={game.images[0]}
                                 alt={game.name}
                             />
                         </div>
