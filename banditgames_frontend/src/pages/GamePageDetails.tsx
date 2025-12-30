@@ -86,7 +86,7 @@ export default function GameDetailsPage() {
                         <div>
                             <img
                                 className={gameDetailStyle.mainCardChildFirstSideImg}
-                                src={game.images[0]}
+                                src={game.thumbnailUrl}
                                 alt={game.name}
                             />
                         </div>
@@ -237,7 +237,7 @@ export default function GameDetailsPage() {
                         <h2>Achievements</h2>
                         <div className={gameDetailStyle.achievementsGrid}>
                             {achievements.map((ach: any) => {
-                                const { isOwned, friendsWithAchievement } = getAchievementInfo(ach);
+                                const {isOwned, friendsWithAchievement} = getAchievementInfo(ach);
                                 return (
                                     <AchievementCard
                                         key={ach.id}

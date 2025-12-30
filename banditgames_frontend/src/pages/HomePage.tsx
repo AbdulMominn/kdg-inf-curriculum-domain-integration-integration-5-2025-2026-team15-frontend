@@ -135,7 +135,7 @@ export default function HomePage() {
                                     textAlign: 'center',
                                     cursor: 'pointer'
                                 }} onClick={() => navigate(`/user/game/${g.id}`)}>
-                                    <img src={g.images[0]} alt={g.name} style={{
+                                    <img src={g.thumbnailUrl} alt={g.name} style={{
                                         width: '100%',
                                         height: '200px',
                                         objectFit: 'cover',
