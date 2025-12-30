@@ -48,8 +48,7 @@ export default function InviteModal({
     useEffect(() => {
         const interval = setInterval(async () => {
             const lobby = await getLobbyById(lobbyId);
-            console.log(lobby)
-            setPlayerStates(lobby.participants.map(p => ({
+            setPlayerStates((lobby?.participants ?? []).map(p => ({
                 id: p.playerId, 
                 name: p.displayName, 
                 avatarUrl: null,
