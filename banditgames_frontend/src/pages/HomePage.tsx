@@ -6,10 +6,17 @@ import chessgamePic from "../assets/chessgameImg.jpg"
 import unogamePic from "../assets/unoimg.jpg"
 import FirstLoginModal from "../components/FirstLoginModal.tsx";
 import {useCurrentPlayer} from "../hooks/useCurrentPlayer.ts";
+import {useSearchParams} from "react-router";
+import {useLobbyById} from "../hooks/useLobbyById.ts";
+import InviteModal from "../components/InviteModal.tsx";
 
 
 export default function HomePage() {
     const {data: player, isLoading} = useCurrentPlayer();
+    const [searchParams] = useSearchParams();
+    const lobbyIdFromUrl = searchParams.get("lobbyId") ?? undefined;
+    const {data: lobby} = useLobbyById(lobbyIdFromUrl);
+
     console.log(player);
 
 
@@ -25,6 +32,23 @@ export default function HomePage() {
 
 
             {isFirstLogin && (<FirstLoginModal/>)}
+
+            {/* If lobby exists (URL had lobbyId), show the invite modal */}
+            {lobby && (
+                <InviteModal
+                    lobbyId={lobby.id}
+                    maxPlayers={lobby.maxPlayers}
+                    onClose={() => {
+                        // remove lobbyId from URL when modal closes
+                        searchParams.delete("lobbyId");
+                        window.history.replaceState({}, "", `/user/home`);
+                    }}
+                    onOpponentJoined={(opponentName) => {
+                        // optional: do something when someone joins
+                        console.log(opponentName);
+                    }}
+                />
+            )}
 
             <div className={homestyles.introHeader}>
 

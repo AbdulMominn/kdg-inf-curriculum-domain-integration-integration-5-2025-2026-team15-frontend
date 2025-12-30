@@ -5,6 +5,9 @@ import MarkPicker from "./MarkPicker";
 import OnlinePicker from "./OnlinePicker.tsx";
 import MatchmakingWaiting from "./MatchMakingWaiting.tsx";
 import LoadingGame from "./LoadingGame.tsx";
+import InviteModal from "./InviteModal.tsx";
+import {useParams} from "react-router-dom";
+import {useLobbyById} from "../hooks/useLobbyById.ts";
 
 // import Game from "./Game";
 
@@ -21,8 +24,9 @@ interface GameState {
 }
 
 export default function Boxes({username}: BoxesProps) {
-    const [step, setStep] = useState<"mode" | "difficulty" | "pickOnline" | "mark" | "loading" | "matchmaking" | "game">("mode");
-
+    const [step, setStep] = useState<"mode" | "difficulty" | "pickOnline" | "mark" | "invite" | "loading" | "matchmaking" | "game">("mode");
+    const {lobbyId} = useParams<{ lobbyId: string }>();
+    const {data: lobby} = useLobbyById(lobbyId);
     const userName = username;
     const [opponentName, setOpponentName] = useState<string>("");
     const [vsCpu, setVsCpu] = useState<boolean | null>(null);
@@ -60,7 +64,13 @@ export default function Boxes({username}: BoxesProps) {
 
     function handleOnlinePick(pick: "local" | "online") {
         setOnlinePick(pick);
-        setStep(pick == "local" ? "loading" : "mark")
+
+        if (pick === "local") {
+            setStep("mark"); // local still needs mark picker
+        } else {
+            // online human: skip mark picker, go straight to invite modal
+            setStep("invite");
+        }
     }
 
     return (
@@ -68,7 +78,7 @@ export default function Boxes({username}: BoxesProps) {
             {step === "mode" && <ModeSelection onPick={handleModePick}/>}
             {step === "difficulty" && <DifficultyPicker onPick={handleSkillPick}/>}
             {step === "pickOnline" && <OnlinePicker onPick={handleOnlinePick}/>}
-            {step === "mark" && <MarkPicker onPick={handleMarkPick}/>}
+            {step === "mark" && onlinePick === "local" && <MarkPicker onPick={handleMarkPick}/>}
 
             <div>
                 <p>{userName}</p>
@@ -106,6 +116,18 @@ export default function Boxes({username}: BoxesProps) {
                         setGameState(gameState);
                         setStep("game");
                     }}/>)}
+
+            {step === "invite" && lobbyId && (
+                <InviteModal
+                    lobbyId={lobbyId}
+                    maxPlayers={lobby?.maxPlayers}
+                    onClose={() => setStep("pickOnline")}
+                    onOpponentJoined={(opponentName) => {
+                        setOpponentName(opponentName);
+                        // setStep("matchmaking");
+                    }}
+                />
+            )}
 
             {/*{step === "game" && vsCpu !== null && playerMark !== null && (*/}
             {/*    <Game*/}

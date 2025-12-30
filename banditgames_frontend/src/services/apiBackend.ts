@@ -30,6 +30,17 @@ export async function getPlayerById(playerId: string) {
     return data;
 }
 
+export async function createLobby(payload: {
+    gameId: string;
+    isPublic: boolean;
+    password?: string | null;
+    maxPlayers: number;
+    aiOpponentEnabled: boolean;
+    aiDifficulty?: string | null;
+}) {
+    const {data} = await axiosClient.post("/api/lobbies", payload);
+    return data;
+}
 
 export async function getPlayerByUsername(username: string) {
     const {data} = await axiosClient.get(`/api/players/username/${username}`);
@@ -84,7 +95,57 @@ export async function removeFavoriteGame(gameId: string): Promise<void> {
     await axiosClient.delete(`/api/players/me/favorites/${gameId}`);
 }
 
+export async function getLobbyById(lobbyId: string) {
+    const {data} = await axiosClient.get(`/api/lobbies/${lobbyId}`);
+    return data;
+}
+
+export async function inviteToLobby(lobbyId: string, inviteeId: string) {
+    const {data} = await axiosClient.post(`/api/lobbies/${lobbyId}/invite`, {
+        inviteeId
+    });
+    return data;
+}
+
+export async function joinLobby(lobbyId: string) {
+    await axiosClient.post(`/api/lobbies/${lobbyId}/join`);
+}
+
+export async function leaveLobby(lobbyId: string) {
+    await axiosClient.post(`/api/lobbies/${lobbyId}/leave`);
+}
+
+export async function toggleLobby(lobbyId: string) {
+    await axiosClient.post(`/api/lobbies/${lobbyId}/ready`);
+}
 
 
+export interface RegisterGamePayload {
+    name: string;
+    backendUrl: string;
+    genre: string;
+}
 
+export interface RegisterGameResponse {
+    id: string;
+}
+
+export interface UpdateGamePayload {
+    name: string;
+    author: string;
+    description: string;
+    genre: string;
+    estimatedPlaytimeMinutes: number;
+    thumbnailUrl: string;
+}
+
+
+export async function registerGame(payload: RegisterGamePayload): Promise<RegisterGameResponse> {
+    const {data} = await axiosClient.post("/api/games/register", payload);
+    return data;
+}
+
+export async function updateGame(gameId: string, payload: UpdateGamePayload) {
+    await axiosClient.put(`/api/games/${gameId}`, payload);
+}
 

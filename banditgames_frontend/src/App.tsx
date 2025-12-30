@@ -10,6 +10,7 @@ import GameDetailsPage from "./pages/GamePageDetails.tsx";
 import PlayerPage from "./pages/PlayerPage.tsx";
 import FriendPage from "./pages/FriendPage.tsx";
 import LobbyPage from "./pages/LobbyPage.tsx";
+import AddGamePage from "./pages/AddGamePage.tsx";
 
 
 const queryClient = new QueryClient()
@@ -29,7 +30,8 @@ function App() {
                         <Route path="/" element={<Navigate to="/publicpage"/>}/>
                         <Route path="/user/profile" element={<PlayerPage/>}/>
                         <Route path="/user/friends" element={<FriendPage/>}/>
-                        <Route path="/user/lobby/:gameId" element={<LobbyPage/>}/>
+                        <Route path="/user/lobby/:lobbyId" element={<LobbyPage/>}/>
+                        <Route path="/user/addGame" element={<AddGamePage/>}/>
 
                     </Routes>
                 </BrowserRouter>

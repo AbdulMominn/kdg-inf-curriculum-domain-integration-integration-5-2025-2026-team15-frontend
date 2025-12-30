@@ -3,15 +3,18 @@ import {useState} from "react";
 import Boxes from "../components/Boxes.tsx";
 import {useGameById} from "../hooks/useGameById.ts";
 import {useParams} from "react-router-dom";
+import {useLobbyById} from "../hooks/useLobbyById.ts";
 // import bgImage from "../assets/background-tictactoe-2.webp";
 // import Boxes from "../components/Boxes.tsx"
 
 
 export default function LobbyPage() {
 
-    const {gameId} = useParams<{ gameId: string }>();
+    const {lobbyId} = useParams<{ gameId: string, lobbyId: string }>();
     const [showBoxes, setShowBoxes] = useState(false);
-    const {data: game} = useGameById(gameId)
+    const {data: lobby} = useLobbyById(lobbyId);
+    const {data: game} = useGameById(lobby?.gameId);
+
 
     return (
         <div

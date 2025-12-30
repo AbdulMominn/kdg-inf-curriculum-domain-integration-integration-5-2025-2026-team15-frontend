@@ -11,6 +11,7 @@ import {useNavigate} from "react-router";
 import SecurityContext from "../context/SecurityContext.ts";
 import {useGames} from "../hooks/useGames.ts";
 import {useCurrentPlayer} from "../hooks/useCurrentPlayer.ts";
+import {useJoinLobby} from "../hooks/useJoinLobby.ts";
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
@@ -23,6 +24,8 @@ export default function Navbar() {
     const {data: notifications = []} = usePlayerNotifications();
     const {data: games} = useGames();
     const dismissMutation = useDismissNotification();
+    const joinLobbyMutation = useJoinLobby();
+
 
     const filteredGames = searchTerm.trim()
         ? games?.filter(game =>
@@ -45,17 +48,32 @@ export default function Navbar() {
 
     const deliveredNotifications = notifications.filter(n => n.status === "DELIVERED");
 
-    const handleNotificationClick = useCallback((n: any) => {
+    const handleNotificationClick = useCallback(async (n: any) => {
 
         //handling Friend Requests
         if (n.type === "FRIEND_REQUEST") {
             markReadMutation.mutate(n.id);
             navigate("/user/friends");
+            setIsDropdownOpen(false);
+            return;
         }
 
-        // later I have to add handles for lobby and all
-        setIsDropdownOpen(false);
-    }, [markReadMutation, navigate]);
+        // Lobby invite
+        if (n.type === "LOBBY_INVITE") {
+            try {
+                await joinLobbyMutation.mutateAsync(n.metadata.lobbyId);
+
+                markReadMutation.mutate(n.id);
+                navigate(`/user/home?lobbyId=${n.metadata.lobbyId}`);
+            } catch (e) {
+                console.error("Failed to join lobby", e);
+            } finally {
+                setIsDropdownOpen(false);
+            }
+            return;
+        }
+
+    }, [markReadMutation, joinLobbyMutation, navigate]);
 
     const handleBellClick = useCallback(() => {
         setIsDropdownOpen(prev => !prev);
@@ -115,7 +133,7 @@ export default function Navbar() {
                 <a href="/user/home">Home</a>
                 <a href="/user/games">Games</a>
                 <a href="/user/friends">Friends</a>
-                <a href="/user/addingGame">Add games</a>
+                <a href="/user/addGame">Add games</a>
             </div>
 
             {/* Right section */}

@@ -1,0 +1,41 @@
+.gamePageParentContainer {
+    background-color: #f04bff;
+    height: 100vh;
+}
+
+.ChildContainer {
+    background-color: #213547;
+    /*height: 50%;*/
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 2rem;
+    justify-content: center;
+
+}
+
+.leftSubchild {
+    background-color: yellow;
+    color: black;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+
+}
+
+.rightSubchild {
+    background-color: green;
+    flex: 1;
+    text-align: left;
+    padding: 1rem;
+
+
+}
+
+.rightSubchild > div {
+    display: flex;
+    gap: 2rem;
+
+}
+

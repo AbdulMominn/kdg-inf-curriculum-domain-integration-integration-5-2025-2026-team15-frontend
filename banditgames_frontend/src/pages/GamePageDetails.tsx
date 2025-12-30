@@ -13,6 +13,7 @@ import {useNavigate} from "react-router";
 import {useToggleFavoriteGame} from "../hooks/useToggleFavoriteGame.ts";
 
 import {useCurrentPlayer} from "../hooks/useCurrentPlayer.ts";
+import {useCreateLobby} from "../hooks/useCreateLobby.ts";
 
 export default function GameDetailsPage() {
     const {gameId} = useParams<{ gameId: string }>();
@@ -20,6 +21,8 @@ export default function GameDetailsPage() {
     const navigate = useNavigate();
     const {data: game, isLoading} = useGameById(gameId);
     const {addFavorite, removeFavorite} = useToggleFavoriteGame();
+    const createLobbyMutation = useCreateLobby();
+
 
     const [isFavorite, setIsFavorite] = useState(
         !!gameId && player?.settings?.favoriteGames?.includes(gameId)
@@ -125,9 +128,31 @@ export default function GameDetailsPage() {
                             </div>
 
                             <div className={gameDetailStyle.mainCardChildThirdSideButtonsDiv}>
-                                <button className={gameDetailStyle.mainCardChildThirdSideButtonPlay}
-                                        onClick={() => navigate(`/user/lobby/${game.id}`)}
-                                >Play
+                                <button
+                                    className={gameDetailStyle.mainCardChildThirdSideButtonPlay}
+                                    disabled={createLobbyMutation.isPending}
+                                    onClick={() => {
+                                        if (!game) return;
+                                        // console.log("Creating lobby for gameId:", game.id);
+
+                                        createLobbyMutation.mutate(
+                                            {
+                                                gameId: game.id,
+                                                isPublic: true,
+                                                password: null,
+                                                maxPlayers: configuration?.maxPlayers ?? 2,
+                                                aiOpponentEnabled: true,
+                                                aiDifficulty: null,
+                                            },
+                                            {
+                                                onSuccess: (data) => {
+                                                    navigate(`/user/lobby/${data.lobbyId}`);
+                                                },
+                                            }
+                                        );
+                                    }}
+                                >
+                                    {createLobbyMutation.isPending ? "Creating..." : "Play"}
                                 </button>
                                 <button
                                     onClick={() => {
