@@ -3,7 +3,6 @@ import styles from "../styles/backgrounds.module.css";
 import cardStyle from "../styles/glass-effect.module.css"
 import homestyles from "../styles/home-page.module.css"
 import chessgamePic from "../assets/chessgameImg.jpg"
-import unogamePic from "../assets/unoimg.jpg"
 import FirstLoginModal from "../components/FirstLoginModal.tsx";
 import {useCurrentPlayer} from "../hooks/useCurrentPlayer.ts";
 import {useNavigate, useSearchParams} from "react-router";
@@ -94,7 +93,7 @@ export default function HomePage() {
                             }} onClick={() => navigate(`/user/game/${game.id}`)}>
 
                                 <div style={{flexShrink: 0}}>
-                                    <img className={homestyles.sgcImage} src={game.thumbnailUrl || chessgamePic}
+                                    <img className={homestyles.sgcImage} src={game.images[0] || chessgamePic}
                                          alt={game.name} style={{width: "150px", height: "150px", objectFit: "cover"}}/>
                                 </div>
 
@@ -103,7 +102,7 @@ export default function HomePage() {
                                     <p className={homestyles.sgcContentDescription}>{game.description || game.genre || 'No description'}</p>
 
                                     <div className={homestyles.sgcTags}>
-                                        {game.tags?.slice(0,2)?.map((t: string) => (
+                                        {game.tags?.slice(0, 2)?.map((t: string) => (
                                             <p key={t} className={homestyles.sgcTag}>{t}</p>
                                         ))}
                                     </div>
@@ -125,14 +124,23 @@ export default function HomePage() {
                     ) : favoriteGames.length === 0 ? (
                         <p>You haven't added any favorite games yet.</p>
                     ) : (
-                        <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem'}}>
+                        <div style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                            gap: '1rem'
+                        }}>
                             {favoriteGames.map((g: any) => (
                                 <div key={g.id} className={cardStyle.simpleBlurCard} style={{
                                     padding: '1rem',
                                     textAlign: 'center',
                                     cursor: 'pointer'
                                 }} onClick={() => navigate(`/user/game/${g.id}`)}>
-                                    <img src={g.thumbnailUrl} alt={g.name} style={{width: '100%', height: '120px', objectFit: 'cover', borderRadius: '8px'}}/>
+                                    <img src={g.images[0]} alt={g.name} style={{
+                                        width: '100%',
+                                        height: '200px',
+                                        objectFit: 'cover',
+                                        borderRadius: '8px'
+                                    }}/>
                                     <h4 style={{margin: '0.5rem 0'}}>{g.name}</h4>
                                     <p style={{margin: 0, opacity: 0.8}}>{g.genre}</p>
                                 </div>
