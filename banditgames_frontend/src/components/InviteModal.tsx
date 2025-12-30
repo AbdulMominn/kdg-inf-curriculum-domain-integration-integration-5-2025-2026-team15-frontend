@@ -49,11 +49,11 @@ export default function InviteModal({
         const interval = setInterval(async () => {
             const lobby = await getLobbyById(lobbyId);
             console.log(lobby)
-            setPlayerStates(lobby.players.map(p => ({
-                id: p.id, 
-                name: p.username, 
-                avatarUrl: p.avatarUrl,
-                ready: p.ready
+            setPlayerStates(lobby.participants.map(p => ({
+                id: p.playerId, 
+                name: p.displayName, 
+                avatarUrl: null,
+                ready: p.isReady
             })));
             
         }, 1000);
