@@ -1,0 +1,61 @@
+.gamePageParentContainer {
+
+    height: 100vh;
+}
+
+.ChildContainer {
+
+    /*height: 50%;*/
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 2rem;
+    justify-content: center;
+
+}
+
+.leftSubchild {
+
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    font-weight: bold;
+
+}
+
+.rightSubchild {
+
+    flex: 1;
+    text-align: left;
+    padding: 1rem;
+    font-weight: bold;
+
+
+}
+
+.rightSubchild > div {
+    display: flex;
+    gap: 2rem;
+
+}
+
+.addGamePageRegisterParent {
+    /*background-color: yellow;*/
+    display: flex;
+    justify-content: center;
+
+}
+
+.registerForm {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 1rem;
+    font-weight: bold;
+
+}
+

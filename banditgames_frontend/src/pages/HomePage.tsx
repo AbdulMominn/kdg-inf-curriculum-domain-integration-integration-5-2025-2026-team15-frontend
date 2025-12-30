@@ -3,15 +3,24 @@ import styles from "../styles/backgrounds.module.css";
 import cardStyle from "../styles/glass-effect.module.css"
 import homestyles from "../styles/home-page.module.css"
 import chessgamePic from "../assets/chessgameImg.jpg"
-import unogamePic from "../assets/unoimg.jpg"
 import FirstLoginModal from "../components/FirstLoginModal.tsx";
 import {useCurrentPlayer} from "../hooks/useCurrentPlayer.ts";
+import {useNavigate, useSearchParams} from "react-router";
+import {useLobbyById} from "../hooks/useLobbyById.ts";
+import InviteModal from "../components/InviteModal.tsx";
+import {useGames} from "../hooks/useGames";
+import {useFavoriteGames} from "../hooks/useFavoriteGames";
 
 
 export default function HomePage() {
     const {data: player, isLoading} = useCurrentPlayer();
-    console.log(player);
+    const [searchParams] = useSearchParams();
+    const lobbyIdFromUrl = searchParams.get("lobbyId") ?? undefined;
+    const {data: lobby} = useLobbyById(lobbyIdFromUrl);
 
+    const {data: games = [], isLoading: isLoadingGames} = useGames();
+    const {games: favoriteGames = [], isLoading: isLoadingFavs} = useFavoriteGames();
+    const navigate = useNavigate();
 
     if (isLoading) return <p>Loading your profile...</p>;
 
@@ -25,6 +34,23 @@ export default function HomePage() {
 
 
             {isFirstLogin && (<FirstLoginModal/>)}
+
+            {/* If lobby exists (URL had lobbyId), show the invite modal */}
+            {lobby && (
+                <InviteModal
+                    lobbyId={lobby.id}
+                    maxPlayers={lobby.maxPlayers}
+                    onClose={() => {
+                        // remove lobbyId from URL when modal closes
+                        searchParams.delete("lobbyId");
+                        window.history.replaceState({}, "", `/user/home`);
+                    }}
+                    onOpponentJoined={(opponentName) => {
+                        // optional: do something when someone joins
+                        console.log(opponentName);
+                    }}
+                />
+            )}
 
             <div className={homestyles.introHeader}>
 
@@ -44,85 +70,82 @@ export default function HomePage() {
                 textAlign: "left",
                 display: "flex",
                 gap: "2rem",
-                height: "100vh",
-                paddingLeft: "2rem"
+                minHeight: "60vh",
+                paddingLeft: "2rem",
+                paddingRight: "2rem"
             }}>
 
                 {/*{LEFT CONTAINER (SUGGESTED GAMES)}*/}
-                <div className={homestyles.suggestedGamesColumn}>
+                <div className={homestyles.suggestedGamesColumn} style={{flex: 1, maxWidth: "600px"}}>
 
-                    <div style={{
-                        flexGrow: 0,
-                        height: "30%",
-                        padding: "1rem",
-                        display: "flex",
-                        gap: "2rem",
-                        width: "500px"
+                    {isLoadingGames ? (
+                        <p>Loading games...</p>
+                    ) : games.length === 0 ? (
+                        <p>No games available yet.</p>
+                    ) : (
+                        games.slice(0, 4).map((game: any) => (
+                            <div key={game.id} className={cardStyle.glassCard} style={{
+                                padding: "1rem",
+                                display: "flex",
+                                gap: "1rem",
+                                cursor: "pointer"
+                            }} onClick={() => navigate(`/user/game/${game.id}`)}>
 
-                    }}
-                         className={cardStyle.glassCard}>
+                                <div style={{flexShrink: 0}}>
+                                    <img className={homestyles.sgcImage} src={game.images[0] || chessgamePic}
+                                         alt={game.name} style={{width: "150px", height: "150px", objectFit: "cover"}}/>
+                                </div>
 
-                        {/* Left side / Image */}
-                        <div>
-                            <img className={homestyles.sgcImage} src={chessgamePic} alt="Chess Game Picture"/>
-                        </div>
+                                <div className={homestyles.sgcContent} style={{flex: 1}}>
+                                    <h2 style={{marginTop: 0}}>{game.name}</h2>
+                                    <p className={homestyles.sgcContentDescription}>{game.description || game.genre || 'No description'}</p>
 
-                        {/* Right side / Content */}
-                        <div className={homestyles.sgcContent}>
-                            <h2>Chess</h2>
-                            <p className={homestyles.sgcContentDescription}>A two-player abstract strategy board
-                                game
-                                played on an 8x8 grid of 64 squares.</p>
+                                    <div className={homestyles.sgcTags}>
+                                        {game.tags?.slice(0, 2)?.map((t: string) => (
+                                            <p key={t} className={homestyles.sgcTag}>{t}</p>
+                                        ))}
+                                    </div>
 
-                            {/* Tags */}
-                            <div className={homestyles.sgcTags}>
-                                <p className={homestyles.sgcTag}>AiBots</p>
-                                <p className={homestyles.sgcTag}>2v2 Humans</p>
+                                </div>
+
                             </div>
-
-                        </div>
-
-
-                    </div>
-
-                    <div style={{
-                        flexGrow: 0,
-                        height: "30%",
-                        padding: "1rem",
-                        display: "flex",
-                        gap: "2rem",
-                        width: "500px"
-                    }}
-                         className={cardStyle.glassCard}>
-
-
-                        {/* Left side / Image */}
-                        <div>
-                            <img className={homestyles.sgcImage} src={unogamePic} alt="Picture Game"/>
-                        </div>
-
-                        {/* Right side / Content */}
-                        <div>
-                            <h2>Uno</h2>
-                            <p className={homestyles.sgcContentDescription}>First to empty their hands by matching
-                                cards
-                                to the discard pile by color, number, or symbol. </p>
-
-                            {/* Tags */}
-                            <div className={homestyles.sgcTags}>
-                                <p className={homestyles.sgcTag}>AiBots</p>
-                                <p className={homestyles.sgcTag}>2v2 Humans</p>
-                            </div>
-
-                        </div>
-
-                    </div>
+                        ))
+                    )}
 
                 </div>
 
                 {/*{RIGHT CONTAINER (GAMES PLAYED)}*/}
-                <div style={{flexGrow: 4, height: "40%", padding: "1rem"}} className={cardStyle.glassCard}>
-                    <h1>THIRD CONTAINER</h1>
+                <div style={{flex: 1, padding: "1rem"}} className={cardStyle.glassCard}>
+                    <h2>Your games</h2>
+
+                    {isLoadingFavs ? (
+                        <p>Loading your games...</p>
+                    ) : favoriteGames.length === 0 ? (
+                        <p>You haven't added any favorite games yet.</p>
+                    ) : (
+                        <div style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                            gap: '1rem'
+                        }}>
+                            {favoriteGames.map((g: any) => (
+                                <div key={g.id} className={cardStyle.simpleBlurCard} style={{
+                                    padding: '1rem',
+                                    textAlign: 'center',
+                                    cursor: 'pointer'
+                                }} onClick={() => navigate(`/user/game/${g.id}`)}>
+                                    <img src={g.thumbnailUrl} alt={g.name} style={{
+                                        width: '100%',
+                                        height: '200px',
+                                        objectFit: 'cover',
+                                        borderRadius: '8px'
+                                    }}/>
+                                    <h4 style={{margin: '0.5rem 0'}}>{g.name}</h4>
+                                    <p style={{margin: 0, opacity: 0.8}}>{g.genre}</p>
+                                </div>
+                            ))}
+                        </div>
+                    )}
                 </div>
 
             </div>

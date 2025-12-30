@@ -10,6 +10,8 @@ export function usePlayerNotifications() {
         queryKey: ["notifications"],
         queryFn: getPlayerNotifications,
         enabled: isInitialised && isAuthenticated(),
-        initialData: []
+        initialData: [],
+        refetchInterval: 1000, // Poll every 1 second
+        refetchIntervalInBackground: false // Don't poll when tab is not active
     });
 }
