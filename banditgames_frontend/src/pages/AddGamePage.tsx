@@ -4,6 +4,7 @@ import styles from "../styles/add-game-page-style.module.css";
 import {useRef, useState} from "react";
 import {useRegisterGame} from "../hooks/useRegisterGame";
 import defaultGameImg from "../assets/default_Game.jpg";
+import cardStyle from "../styles/glass-effect.module.css"
 
 
 export function AddGamePage() {
@@ -72,7 +73,7 @@ export function AddGamePage() {
             images: [e.target.value], // same here
         }));
     };
-    
+
     return (
         <div>
             <Navbar/>
@@ -93,11 +94,11 @@ export function AddGamePage() {
             <div className={styles.gamePageParentContainer}>
                 <div className={styles.ChildContainer}>
 
-                    {/* ---------- RIGHT SIDE ---------- */}
-                    <div className={styles.rightSubchild}>
+                    {/* ---------- lEFT SIDE ---------- */}
+                    <div className={styles.rightSubchild + " " + cardStyle.simpleBlurCard}>
                         <h2>Register Game</h2>
 
-                        <div style={{display: "flex", gap: "10px"}}>
+                        <div style={{display: "flex", gap: "10px", marginTop: "10px"}}>
                             <div style={{flex: 2, display: "flex", flexDirection: "column"}}>
                                 <label>Game Name</label>
                                 <input
@@ -123,9 +124,9 @@ export function AddGamePage() {
                         <div>
                             <div style={{flex: 1, display: "flex", flexDirection: "column", marginTop: "10px"}}>
                                 <label>Rules</label>
-                                <input
+                                <textarea
                                     className={friendPageStyle.searchInput}
-                                    type="text"
+                                    rows={4}
                                     name="rules"
                                     value={registerForm.rules}
                                     onChange={handleRegisterChange}
@@ -216,15 +217,6 @@ export function AddGamePage() {
                             </div>
                         </div>
 
-                        <label style={{marginTop: "10px"}}>Backend URL</label>
-                        <input
-                            className={friendPageStyle.searchInput}
-                            type="text"
-                            name="backendUrl"
-                            value={registerForm.backendUrl}
-                            onChange={handleRegisterChange}
-                        />
-
                         <button
                             style={{marginTop: "20px"}}
                             onClick={() => registerGame(registerForm)}
@@ -234,7 +226,7 @@ export function AddGamePage() {
                         </button>
                     </div>
 
-                    {/* ---------- LEFT SIDE ---------- */}
+                    {/* ---------- RIGHT SIDE ---------- */}
                     <div className={styles.leftSubchild}>
                         <img
                             src={imageSrc}
@@ -256,7 +248,7 @@ export function AddGamePage() {
 
                         <p>OR</p>
 
-                        <label>Add Image Url</label>
+                        <label>Add Screenshot </label>
                         <input
                             className={friendPageStyle.searchInput}
                             type="text"
