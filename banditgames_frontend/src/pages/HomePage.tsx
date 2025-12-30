@@ -88,7 +88,6 @@ export default function HomePage() {
                                 padding: "1rem",
                                 display: "flex",
                                 gap: "1rem",
-                                minHeight: "200px",
                                 cursor: "pointer"
                             }} onClick={() => navigate(`/user/game/${game.id}`)}>
 
