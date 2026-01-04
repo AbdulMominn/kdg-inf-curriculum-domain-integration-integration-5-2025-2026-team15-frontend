@@ -92,7 +92,7 @@ export default function HomePage() {
                             }} onClick={() => navigate(`/user/game/${game.id}`)}>
 
                                 <div style={{flexShrink: 0}}>
-                                    <img className={homestyles.sgcImage} src={game.images[0] || chessgamePic}
+                                    <img className={homestyles.sgcImage} src={game.thumbnailUrl || chessgamePic}
                                          alt={game.name} style={{width: "150px", height: "150px", objectFit: "cover"}}/>
                                 </div>
 

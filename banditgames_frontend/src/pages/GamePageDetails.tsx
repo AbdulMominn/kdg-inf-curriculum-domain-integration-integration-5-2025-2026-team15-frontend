@@ -54,12 +54,12 @@ export default function GameDetailsPage() {
     // Helper function to check achievement ownership
     const getAchievementInfo = (achievement: any) => {
         const playerAchievements = player?.achievements ?? [];
-        const isOwned = playerAchievements.some((pa: any) => pa.id === achievement.id);
+        const isOwned = playerAchievements.some((pa: any) => pa.achievementType === achievement.achievementName);
 
         // Find friends who have this achievement
         const friendsWithAchievement = (friends ?? []).filter((friend: any) => {
             const friendAchievements = friend.achievements ?? [];
-            return friendAchievements.some((fa: any) => fa.id === achievement.id);
+            return friendAchievements.some((fa: any) => fa.achievement_type === achievement.achievement_name);
         });
 
         return {

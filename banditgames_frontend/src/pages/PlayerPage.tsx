@@ -14,7 +14,6 @@ import {useNavigate} from "react-router";
 import {useCurrentPlayer} from "../hooks/useCurrentPlayer.ts";
 import {useFavoriteGames} from "../hooks/useFavoriteGames.ts";
 import {FavouriteGameCard} from "../components/FavouriteGameCard.tsx";
-import gameDetailStyle from "../styles/game-detail-page.module.css";
 import AchievementCard from "../components/AchievementCard.tsx";
 
 
@@ -41,7 +40,11 @@ export default function PlayerPage() {
     const achievements = player?.achievements ?? [];
 
     return (
-        <div style={{background: "linear-gradient(rgba(0, 0, 0, 0.46), rgb(0, 0, 0))", padding: "2rem"}}>
+        <div style={{
+            background: "linear-gradient(rgba(0, 0, 0, 0.46), rgb(0, 0, 0))",
+            padding: "2rem",
+            minHeight: "100vh"
+        }}>
 
             <div style={{
                 padding: "1rem",
@@ -52,13 +55,7 @@ export default function PlayerPage() {
             }}>
 
                 {/*Left SIDE*/}
-                <div style={{
-
-                    flex: 1,
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "1rem",
-                }}>
+                <div style={{flex: 1, display: "flex", flexDirection: "column", gap: "1rem",}}>
 
                     <div style={{display: "flex", justifyContent: "center"}}>
 
@@ -134,7 +131,6 @@ export default function PlayerPage() {
                 {/*Right SIDE*/}
                 <div style={{
                     display: "flex",
-
                     flexDirection: "column",
                     gap: "1rem",
                     flex: "0 0 34%",
@@ -269,7 +265,7 @@ export default function PlayerPage() {
                             <p>No achievements yet.</p>
                         )}
 
-                        <div className={gameDetailStyle.achievementsGrid}>
+                        <div className={ProfileStyle.AchievementItems}>
                             {achievements.map((ach: any) => (
                                 <AchievementCard key={ach.id} achievement={ach}/>
                             ))}
@@ -281,7 +277,6 @@ export default function PlayerPage() {
                 </div>
 
             </div>
-
 
         </div>
     );
