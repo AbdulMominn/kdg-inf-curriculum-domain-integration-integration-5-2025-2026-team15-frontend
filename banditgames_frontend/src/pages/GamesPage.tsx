@@ -3,6 +3,7 @@ import gamePageStyles from "../styles/games-page.module.css"
 import friendPageStyles from "../styles/friends-page.module.css"
 import {useGames} from "../hooks/useGames.ts";
 import GameCard from "../components/GameCard.tsx";
+import Chat from "../components/Chatbot.tsx";
 
 
 export default function GamesPage() {
@@ -12,6 +13,7 @@ export default function GamesPage() {
         return (
             <div>
                 <Navbar/>
+                <Chat/>
 
                 <div className={friendPageStyles.FriendIntroHeader}>
                     <h1>Browse All Games</h1>

@@ -1,4 +1,5 @@
-import axiosClient from "./axiosClient";
+import axiosClient from "./axiosClient"
+import chatbotAxiosClient from "./chatbotAxiosClient";
 
 export async function getAllGames() {
     const {data} = await axiosClient.get("/api/games");
@@ -161,3 +162,28 @@ export async function updateGame(gameId: string, payload: UpdateGamePayload) {
     await axiosClient.put(`/api/games/${gameId}`, payload);
 }
 
+// ================
+//   CHATBOT API
+// ================
+
+export interface ChatRequest {
+    query: string;
+}
+
+export interface ChatResponse {
+    answer: string;
+    sources: Array<{
+        type: string;
+        title: string;
+        section: string;
+        similarity: number;
+    }>;
+    cached: boolean;
+    response_time_ms: number;
+}
+
+
+export async function sendChat(query: string) {
+    const {data} = await chatbotAxiosClient.post("/api/chat", {query});
+    return data;
+}

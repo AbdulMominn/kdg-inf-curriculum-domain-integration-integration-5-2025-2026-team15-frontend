@@ -16,6 +16,7 @@ import {useCurrentPlayer} from "../hooks/useCurrentPlayer.ts";
 import {useCreateLobby} from "../hooks/useCreateLobby.ts";
 import {usePlayerFriends} from "../hooks/usePlayerFriends.ts";
 import {usePlayers} from "../hooks/usePlayers.ts";
+import Chat from "../components/Chatbot.tsx";
 
 export default function GameDetailsPage() {
     const {gameId} = useParams<{ gameId: string }>();
@@ -71,6 +72,7 @@ export default function GameDetailsPage() {
     return (
         <div className={styles.gameDetailPage}>
             <Navbar/>
+            <Chat/>
 
             <div className={gameDetailStyle.parentContainer}>
 

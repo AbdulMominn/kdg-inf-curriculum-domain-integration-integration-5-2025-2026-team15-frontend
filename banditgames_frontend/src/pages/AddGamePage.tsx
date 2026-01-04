@@ -5,6 +5,7 @@ import {useRef, useState} from "react";
 import {useRegisterGame} from "../hooks/useRegisterGame";
 import defaultGameImg from "../assets/default_Game.jpg";
 import cardStyle from "../styles/glass-effect.module.css"
+import Chat from "../components/Chatbot.tsx";
 
 
 export function AddGamePage() {
@@ -77,6 +78,7 @@ export function AddGamePage() {
     return (
         <div>
             <Navbar/>
+            <Chat/>
 
             <div className={friendPageStyle.FriendIntroHeader}>
                 <h1>Add Game</h1>

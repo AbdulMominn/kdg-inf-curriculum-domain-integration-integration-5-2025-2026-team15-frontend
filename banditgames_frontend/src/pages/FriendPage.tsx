@@ -14,6 +14,7 @@ import {useRejectNotification} from "../hooks/useRejectNotification.ts";
 import {useAcceptNotification} from "../hooks/useAcceptNotification.ts";
 import SecurityContext from "../context/SecurityContext.ts";
 import {useRemoveFriend} from "../hooks/useRemoveFriend.ts";
+import Chat from "../components/Chatbot.tsx";
 
 export default function FriendPage() {
     const {loggedInUser} = useContext(SecurityContext)
@@ -58,6 +59,7 @@ export default function FriendPage() {
     return (
         <div>
             <Navbar/>
+            <Chat/>
 
             <div className={friendPageStyle.FriendIntroHeader}>
                 <h1>Friends</h1>

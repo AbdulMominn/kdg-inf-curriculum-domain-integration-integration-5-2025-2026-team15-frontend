@@ -10,6 +10,7 @@ import {useLobbyById} from "../hooks/useLobbyById.ts";
 import InviteModal from "../components/InviteModal.tsx";
 import {useGames} from "../hooks/useGames";
 import {useFavoriteGames} from "../hooks/useFavoriteGames";
+import Chat from "../components/Chatbot.tsx";
 
 
 export default function HomePage() {
@@ -31,6 +32,7 @@ export default function HomePage() {
 
         <div className={styles.homeBg}>
             <Navbar/>
+            <Chat/>
 
 
             {isFirstLogin && (<FirstLoginModal/>)}
